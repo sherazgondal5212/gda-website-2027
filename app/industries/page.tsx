@@ -1,0 +1,4 @@
+import { PageHero } from "@/components/page-hero";
+const items=["Startups & SaaS","Professional Services","Retail & E-Commerce","Education & Learning","Technology Businesses","Growing SMEs"];
+export const metadata={title:"Industries"};
+export default function Industries(){return <><PageHero eyebrow="Industries" title="Technology shaped around the realities of your industry." description="Different sectors face different pressures. We use discovery to understand your operating context before recommending a path forward."/><section className="section"><div className="container grid-cards">{items.map(x=><div className="service-card" key={x}><div className="eyebrow">Industry focus</div><h3>{x}</h3><p className="muted text-sm">Discuss your goals, workflows and technology priorities with our team.</p></div>)}</div></section></>}
