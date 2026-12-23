@@ -1,428 +1,178 @@
+import type { Metadata } from "next";
 
-import Link from "next/link";
+export const metadata: Metadata = { title: { absolute: "Products | Gondal Digital Agency" } };
 
-const products = [
+const repo = "https://github.com/sherazgondal5212/";
+const enquire = (name: string) =>
+  `mailto:info@gondaldigitalagency.com?subject=${encodeURIComponent("Enquiry: " + name)}`;
+
+const lead = [
   {
-    number: "01",
-    category: "CLOUD & DEVOPS",
-    title: "GDA CloudLaunch",
-    subtitle: "AWS Infrastructure Starter Kit",
-    description:
-      "A modular infrastructure concept designed to help teams establish an AWS web environment using reusable Terraform configurations.",
-    features: [
-      "Infrastructure as Code",
-      "AWS networking architecture",
-      "Load balancing concepts",
-      "Deployment documentation",
-    ],
-    technologies: ["AWS", "Terraform", "EC2", "ALB"],
-    status: "In Development",
-    label: "INFRASTRUCTURE",
+    name: "GDA CloudLaunch", status: "In development", line: "AWS infrastructure starter kit",
+    text: "Start your AWS web environment from reusable Terraform instead of a blank page.",
+    features: ["Infrastructure as code", "AWS networking architecture", "Load balancing concepts", "Deployment documentation"],
+    tech: "AWS, Terraform, EC2, ALB", flow: ["Terraform", "Network", "Load balancer", "Servers"], code: repo + "terraform-aws-ha-web-tier",
   },
   {
-    number: "02",
-    category: "DEVSECOPS",
-    title: "Secure CI/CD Starter",
-    subtitle: "Automated Container Delivery",
-    description:
-      "A reusable approach to container delivery pipelines, combining automated workflows, cloud authentication and security scanning.",
-    features: [
-      "GitHub Actions workflows",
-      "OIDC authentication patterns",
-      "Container image delivery",
-      "Security scanning concepts",
-    ],
-    technologies: ["GitHub Actions", "AWS ECR", "Docker", "Trivy"],
-    status: "Portfolio Foundation",
-    label: "CI/CD AUTOMATION",
-  },
-  {
-    number: "03",
-    category: "AI AUTOMATION",
-    title: "GDA AI Workflow Studio",
-    subtitle: "Intelligent Business Workflows",
-    description:
-      "A planned collection of automation templates for connecting business applications, AI services and everyday operational processes.",
-    features: [
-      "Workflow automation concepts",
-      "AI-assisted business tasks",
-      "Application integrations",
-      "Lead and support workflows",
-    ],
-    technologies: ["n8n", "Make.com", "Zapier", "AI APIs"],
-    status: "Concept",
-    label: "AI SOLUTIONS",
-  },
-  {
-    number: "04",
-    category: "BUSINESS SOFTWARE",
-    title: "GDA Business Dashboard",
-    subtitle: "Business Information & Reporting",
-    description:
-      "A planned dashboard concept for organising business information, operational indicators and reporting in one interface.",
-    features: [
-      "Business reporting layouts",
-      "Data visualisation concepts",
-      "Operational overview",
-      "Dashboard interface design",
-    ],
-    technologies: ["React", "Next.js", "JavaScript", "APIs"],
-    status: "Concept",
-    label: "BUSINESS TOOLS",
-  },
-  {
-    number: "05",
-    category: "WEB & E-COMMERCE",
-    title: "GDA Digital Store Kit",
-    subtitle: "Online Business Launch Resources",
-    description:
-      "A planned collection of website and e-commerce starter resources for businesses establishing their online presence.",
-    features: [
-      "Website layout concepts",
-      "Storefront design",
-      "Responsive interfaces",
-      "Digital customer journeys",
-    ],
-    technologies: ["WordPress", "Shopify", "WooCommerce", "CSS"],
-    status: "Concept",
-    label: "DIGITAL COMMERCE",
-  },
-  {
-    number: "06",
-    category: "DIGITAL RESOURCES",
-    title: "GDA Technical Resource Hub",
-    subtitle: "Guides, Templates & Documentation",
-    description:
-      "A planned knowledge resource containing practical technical guides, project documentation and reusable digital templates.",
-    features: [
-      "Technical learning guides",
-      "Project documentation",
-      "Reusable templates",
-      "Implementation checklists",
-    ],
-    technologies: ["Cloud", "DevOps", "Automation", "Documentation"],
-    status: "Concept",
-    label: "KNOWLEDGE RESOURCES",
+    name: "Secure CI/CD Starter", status: "Portfolio foundation", line: "Automated container delivery",
+    text: "Ship container images with keyless cloud sign-in and security scanning in the pipeline.",
+    features: ["GitHub Actions workflows", "OIDC authentication patterns", "Container image delivery", "Security scanning concepts"],
+    tech: "GitHub Actions, AWS ECR, Docker, Trivy", flow: ["Commit", "Build", "Scan", "Publish"], code: repo + "trivy-devsecops-pipeline",
   },
 ];
 
-const productPrinciples = [
-  {
-    number: "01",
-    title: "Practical by Design",
-    description:
-      "Products and resources should address identifiable business or technology needs.",
-  },
-  {
-    number: "02",
-    title: "Built for Flexibility",
-    description:
-      "Reusable concepts and modular approaches support different project requirements.",
-  },
-  {
-    number: "03",
-    title: "Clear Documentation",
-    description:
-      "Product information should explain its purpose, requirements and current availability.",
-  },
-  {
-    number: "04",
-    title: "Continuous Improvement",
-    description:
-      "Ideas can evolve through testing, feedback and future product development.",
-  },
+// [name, line, description, tools]
+const concepts = [
+  ["GDA AI Workflow Studio", "Intelligent business workflows", "Automation templates for leads, support and everyday tasks.", "n8n, Make.com, Zapier, AI APIs"],
+  ["GDA Business Dashboard", "Information and reporting", "Business indicators and reports in one clear view.", "React, Next.js, APIs"],
+  ["GDA Digital Store Kit", "Online business launch", "Starter resources for websites and online stores.", "WordPress, Shopify, WooCommerce"],
+  ["GDA Technical Resource Hub", "Guides and templates", "Practical guides, checklists and reusable documents.", "Cloud, DevOps, automation"],
 ];
 
-export const metadata = {
-  title: "Digital Products & Solutions | Gondal Digital Agency",
-  description:
-    "Explore GDA's planned digital products, cloud infrastructure kits, AI automation concepts, business tools and technology resources.",
-};
+const steps = [
+  ["Research", "Identify the business need and intended users."],
+  ["Design", "Plan the product experience and technical direction."],
+  ["Develop", "Build and refine the planned components."],
+  ["Validate", "Test functionality and review readiness."],
+];
+
+const needs = [
+  ["I need an AWS environment", "GDA CloudLaunch"],
+  ["I want safer deployments", "Secure CI/CD Starter"],
+  ["My team repeats manual tasks", "GDA AI Workflow Studio"],
+  ["I want to sell online", "GDA Digital Store Kit"],
+];
+
+const faqs = [
+  ["Can I use these products today?", "Each card shows its stage. Items marked as concept or in development are not finished products yet, so ask us what is available now."],
+  ["Can a product be adapted to my business?", "Tell us your requirements and we will discuss what can be built for you."],
+  ["How much does it cost?", "Pricing depends on scope. Send an enquiry with your needs to discuss it."],
+];
+
+const css = `
+.pr{--ink:#0c2233;--mute:#4f6676;--line:#d5e0e7;--teal:#0b7285;background:#f5f8fa;color:var(--ink);line-height:1.6}
+.pr *{box-sizing:border-box;margin:0;padding:0}
+.pr .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.pr .hero{background:radial-gradient(ellipse at 85% 0,#135e73,var(--ink) 65%);color:#fff;padding:88px 0 72px}
+.pr h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.05;max-width:14ch}
+.pr .hero p{max-width:58ch;margin:20px 0 28px;color:#c5d6e0}
+.pr a{color:var(--teal);font-weight:600}
+.pr .btn{display:inline-block;padding:12px 22px;border-radius:8px;background:var(--teal);color:#fff;text-decoration:none;margin:0 10px 8px 0}
+.pr .hero .btn{background:#fff;color:var(--ink)}
+.pr .hero .ghost{background:transparent;color:#fff;border:1px solid #6d8a9d}
+.pr section{padding-top:64px;scroll-margin-top:90px}
+.pr h2{font-size:2rem;line-height:1.2;margin-bottom:8px}
+.pr .mute{color:var(--mute)}
+.pr .lead,.pr .grid,.pr .steps{display:grid;gap:18px;margin-top:26px}
+.pr .lead{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.pr .grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.pr .steps{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));padding-left:20px}
+.pr article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.pr .lead article{border-top:5px solid var(--teal);padding:32px}
+.pr .status{align-self:flex-start;font-size:.85rem;font-weight:600;background:#e0f1f4;color:#075866;border-radius:20px;padding:3px 12px}
+.pr ul{padding-left:20px}
+.pr .actions{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pr .cta{margin:72px auto 0;background:var(--ink);color:#fff;text-align:center;padding:56px 20px}
+.pr .cta p{color:#c5d6e0;margin:8px 0 24px}
+.pr .flow{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:14px;background:var(--ink);border-radius:10px;color:#fff;font-size:.85rem}
+.pr .flow li+li::before{content:"→";color:#8fdbe8;margin-right:6px}
+.pr article{transition:border-color .2s,box-shadow .2s}
+.pr article:hover{border-color:var(--teal);box-shadow:0 12px 28px rgba(12,34,51,.12)}
+.pr details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-top:12px}
+.pr summary{cursor:pointer;font-weight:600}
+.pr details p{margin-top:10px}
+.pr :focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+`;
 
 export default function ProductsPage() {
   return (
-    <main className="overflow-hidden bg-[#080e1c] text-white">
+    <div className="pr">
+      <style>{css}</style>
+      <header className="hero">
+        <div className="wrap">
+          <h1>Ideas into digital solutions.</h1>
+          <p>Cloud, automation and business tools we are building, with each product&apos;s current stage shown openly.</p>
+          <a className="btn" href="#products">Explore products</a>
+          <a className="btn ghost" href="/contact">Discuss a product</a>
+        </div>
+      </header>
 
-      {/* HERO */}
-      <section className="relative border-b border-white/10">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(200,169,110,0.17),transparent_48%)]" />
-        <div className="absolute -left-32 top-24 h-80 w-80 rounded-full bg-blue-500/10 blur-[120px]" />
-
-        <div className="relative mx-auto max-w-7xl px-6 py-24 sm:px-10 lg:py-32">
-          <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-3 rounded-full border border-[#c8a96e]/30 bg-[#c8a96e]/10 px-4 py-2">
-              <span className="h-2 w-2 rounded-full bg-[#c8a96e]" />
-              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#d8bd8c]">
-                GDA Digital Products
-              </span>
-            </div>
-
-            <h1 className="mt-8 text-5xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
-              Ideas into
-              <span className="block text-[#c8a96e]">Digital Solutions.</span>
-            </h1>
-
-            <p className="mt-8 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-              Exploring practical digital products, reusable technology
-              resources, AI-powered workflows and business-focused solutions
-              designed around modern technology needs.
-            </p>
-
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link
-                href="#products"
-                className="rounded-full bg-[#c8a96e] px-7 py-4 text-sm font-semibold text-[#080e1c] transition hover:bg-[#dfc18d]"
-              >
-                Explore Products ↗
-              </Link>
-              <Link
-                href="/contact"
-                className="rounded-full border border-white/20 px-7 py-4 text-sm font-semibold transition hover:border-[#c8a96e] hover:text-[#c8a96e]"
-              >
-                Discuss a Product
-              </Link>
-            </div>
-          </div>
-
-          <div className="mt-20 grid grid-cols-2 gap-8 border-t border-white/10 pt-8 sm:grid-cols-4">
-            {[
-              ["Cloud", "Infrastructure"],
-              ["AI", "Automation"],
-              ["Digital", "Business Tools"],
-              ["Technology", "Resources"],
-            ].map(([value, label]) => (
-              <div key={label}>
-                <p className="text-2xl font-semibold text-[#c8a96e]">{value}</p>
-                <p className="mt-2 text-sm text-slate-400">{label}</p>
-              </div>
+      <div className="wrap">
+        <section id="products">
+          <h2>Furthest along</h2>
+          <p className="mute">Two products with engineering work you can inspect.</p>
+          <div className="lead">
+            {lead.map((p) => (
+              <article key={p.name}>
+                <span className="status">{p.status}</span>
+                <h3>{p.name}: {p.line}</h3>
+                <p className="mute">{p.text}</p>
+                <ol className="flow" aria-label="How it works">{p.flow.map((s) => <li key={s}>{s}</li>)}</ol>
+                <ul>{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
+                <small>{p.tech}</small>
+                <div className="actions">
+                  <a className="btn" href={enquire(p.name)}>Make an enquiry</a>
+                  <a href={p.code} target="_blank" rel="noopener noreferrer">View related code</a>
+                </div>
+              </article>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* INTRODUCTION */}
-      <section className="mx-auto grid max-w-7xl gap-10 px-6 py-24 sm:px-10 lg:grid-cols-2 lg:items-end">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#c8a96e]">
-            Our Product Direction
-          </p>
-          <h2 className="mt-5 text-3xl font-semibold leading-tight sm:text-5xl">
-            Technology resources
-            <span className="block text-slate-400">with a business purpose.</span>
-          </h2>
-        </div>
-        <p className="max-w-xl text-base leading-8 text-slate-400">
-          GDA is building a direction around reusable digital resources and
-          technology solutions. Our product roadmap covers cloud engineering,
-          business automation, software and digital platforms.
-        </p>
-      </section>
-
-      {/* PRODUCTS */}
-      <section id="products" className="mx-auto max-w-7xl px-6 pb-24 sm:px-10">
-        <div className="mb-12 flex flex-col justify-between gap-5 border-b border-white/10 pb-8 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#c8a96e]">
-              Product Collection
-            </p>
-            <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">
-              Explore Our Product Roadmap
-            </h2>
+        <section>
+          <h2>Which one fits you?</h2>
+          <div className="grid">
+            {needs.map(([need, product]) => (
+              <article key={need}>
+                <h3>{need}</h3>
+                <a href={enquire(product)}>Ask about {product}</a>
+              </article>
+            ))}
           </div>
-          <p className="max-w-md text-sm leading-7 text-slate-400">
-            Discover the product concepts and technology resources being
-            explored across different business and technology areas.
-          </p>
-        </div>
+        </section>
 
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {products.map((product) => (
-            <article
-              key={product.number}
-              className="group flex flex-col rounded-2xl border border-white/10 bg-white/[0.025] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#c8a96e]/50 hover:bg-white/[0.045]"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-sm tracking-widest text-[#c8a96e]">
-                  {product.number}
-                </span>
-                <span className="rounded-full border border-white/10 px-3 py-1 text-[10px] font-semibold tracking-wider text-slate-400">
-                  {product.label}
-                </span>
-              </div>
+        <section>
+          <h2>On the roadmap</h2>
+          <p className="mute">These are concepts. Tell us which one would help you most.</p>
+          <div className="grid">
+            {concepts.map(([name, line, text, tech]) => (
+              <article key={name}>
+                <span className="status">Concept</span>
+                <h3>{name}</h3>
+                <strong>{line}</strong>
+                <p className="mute">{text}</p>
+                <small>{tech}</small>
+                <div className="actions"><a href={enquire(name)}>Register interest</a></div>
+              </article>
+            ))}
+          </div>
+        </section>
 
-              <p className="mt-8 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#c8a96e]">
-                {product.category}
-              </p>
+        <section>
+          <h2>From concept to usable product</h2>
+          <ol className="steps">
+            {steps.map(([t, d]) => (
+              <li key={t}><h3>{t}</h3><p className="mute">{d}</p></li>
+            ))}
+          </ol>
+        </section>
 
-              <h3 className="mt-3 text-2xl font-semibold tracking-tight">
-                {product.title}
-              </h3>
-
-              <p className="mt-2 text-sm font-medium text-slate-300">
-                {product.subtitle}
-              </p>
-
-              <p className="mt-5 min-h-[105px] text-sm leading-7 text-slate-400">
-                {product.description}
-              </p>
-
-              <div className="mt-7 border-t border-white/10 pt-6">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
-                  Product Features
-                </p>
-                <ul className="mt-4 space-y-3">
-                  {product.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex gap-3 text-sm text-slate-300"
-                    >
-                      <span className="text-[#c8a96e]">✦</span>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-7">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
-                  Technology
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {product.technologies.map((technology) => (
-                    <span
-                      key={technology}
-                      className="rounded-full bg-white/[0.06] px-3 py-1.5 text-xs text-slate-300"
-                    >
-                      {technology}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-auto border-t border-white/10 pt-6 mt-7">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-xs text-slate-400">Availability</span>
-                  <span className="rounded-full border border-[#c8a96e]/30 bg-[#c8a96e]/10 px-3 py-1.5 text-xs text-[#e3ca9d]">
-                    {product.status}
-                  </span>
-                </div>
-                <Link
-                  href="/contact"
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#c8a96e] transition group-hover:gap-3"
-                >
-                  Make an Enquiry <span>→</span>
-                </Link>
-              </div>
-            </article>
+        <section>
+          <h2>Common questions</h2>
+          {faqs.map(([q, a]) => (
+            <details key={q}>
+              <summary>{q}</summary>
+              <p className="mute">{a}</p>
+            </details>
           ))}
-        </div>
-      </section>
+        </section>
+      </div>
 
-      {/* PRODUCT PRINCIPLES */}
-      <section className="border-y border-white/10 bg-[#0c1424]">
-        <div className="mx-auto max-w-7xl px-6 py-24 sm:px-10">
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#c8a96e]">
-              Our Philosophy
-            </p>
-            <h2 className="mt-5 text-3xl font-semibold leading-tight sm:text-5xl">
-              Products built around
-              <span className="text-[#c8a96e]"> real requirements.</span>
-            </h2>
-            <p className="mt-6 leading-8 text-slate-400">
-              We believe useful technology products should be practical,
-              understandable and designed with a clear purpose.
-            </p>
-          </div>
-
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {productPrinciples.map((item) => (
-              <div
-                key={item.number}
-                className="rounded-2xl border border-white/10 bg-[#080e1c] p-7"
-              >
-                <span className="text-sm tracking-widest text-[#c8a96e]">
-                  {item.number}
-                </span>
-                <h3 className="mt-7 text-xl font-semibold">{item.title}</h3>
-                <p className="mt-4 text-sm leading-7 text-slate-400">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PRODUCT DEVELOPMENT PROCESS */}
-      <section className="mx-auto max-w-7xl px-6 py-24 sm:px-10">
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#c8a96e]">
-              Product Development
-            </p>
-            <h2 className="mt-5 text-3xl font-semibold leading-tight sm:text-5xl">
-              From concept
-              <span className="block text-slate-400">to usable solutions.</span>
-            </h2>
-            <p className="mt-6 leading-8 text-slate-400">
-              Our product direction follows a structured approach: understand
-              the problem, plan the solution, develop the required components
-              and evaluate the result.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            {[
-              ["01", "Research", "Identify the business need and intended users."],
-              ["02", "Design", "Plan the product experience and technical direction."],
-              ["03", "Develop", "Build and refine the planned product components."],
-              ["04", "Validate", "Test functionality and review product readiness."],
-            ].map(([number, title, description]) => (
-              <div
-                key={number}
-                className="flex gap-5 rounded-xl border border-white/10 bg-white/[0.025] p-6"
-              >
-                <span className="text-sm font-semibold text-[#c8a96e]">
-                  {number}
-                </span>
-                <div>
-                  <h3 className="font-semibold">{title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-400">
-                    {description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="px-6 pb-24 sm:px-10">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#c8a96e]/25 bg-[#101b2d] px-7 py-16 text-center sm:px-14 sm:py-20">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(200,169,110,0.14),transparent_65%)]" />
-          <div className="relative mx-auto max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#c8a96e]">
-              Have a Product Idea?
-            </p>
-            <h2 className="mt-6 text-3xl font-semibold leading-tight sm:text-5xl">
-              Let's create something
-              <span className="block text-[#c8a96e]">valuable together.</span>
-            </h2>
-            <p className="mx-auto mt-6 max-w-xl leading-8 text-slate-300">
-              Whether you need a technology resource, business automation
-              solution or a custom digital product, let's discuss your idea.
-            </p>
-            <Link
-              href="/contact"
-              className="mt-9 inline-flex rounded-full bg-[#c8a96e] px-8 py-4 text-sm font-semibold text-[#080e1c] transition hover:bg-[#dfc18d]"
-            >
-              Discuss Your Idea ↗
-            </Link>
-          </div>
-        </div>
-      </section>
-    </main>
+      <div className="cta">
+        <h2>Have a product idea?</h2>
+        <p>Tell us the problem. We will discuss the right way to solve it.</p>
+        <a className="btn" href="/contact">Discuss your idea</a>
+      </div>
+    </div>
   );
 }
