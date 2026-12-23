@@ -1,545 +1,174 @@
+"use client";
 
-import Link from "next/link";
+import { useState } from "react";
 
-const projects = [
-  {
-    number: "01",
-    category: "CI/CD & DevSecOps",
-    title: "AWS ECR CI Pipeline",
-    description:
-      "A keyless GitHub Actions delivery workflow using OpenID Connect (OIDC) to authenticate with AWS and publish container images to Amazon ECR.",
-    technologies: ["GitHub Actions", "AWS OIDC", "Amazon ECR", "Docker"],
-    status: "Self-directed portfolio project",
-    href: "https://github.com/sherazgondal5212/aws-ecr-ci-pipeline",
-  },
-  {
-    number: "02",
-    category: "Infrastructure as Code",
-    title: "Terraform EC2 & Security Group",
-    description:
-      "Terraform-based infrastructure implementation with secure instance configuration, controlled network access and encrypted storage.",
-    technologies: ["Terraform", "AWS EC2", "IAM", "Security Groups"],
-    status: "Self-directed portfolio project",
-    href: "https://github.com/sherazgondal5212/terraform-ec2-security-group",
-  },
-  {
-    number: "03",
-    category: "Cloud Networking",
-    title: "Terraform AWS VPC Module",
-    description:
-      "Reusable infrastructure-as-code work focused on AWS networking foundations and modular infrastructure design.",
-    technologies: ["Terraform", "AWS VPC", "Networking", "IaC"],
-    status: "Self-directed portfolio project",
-    href: "https://github.com/sherazgondal5212/terraform-aws-vpc-module",
-  },
-  {
-    number: "04",
-    category: "High Availability",
-    title: "AWS ALB & Auto Scaling",
-    description:
-      "An AWS web-tier implementation exploring load balancing, multi-availability-zone deployment and automatic EC2 scaling.",
-    technologies: ["AWS ALB", "EC2", "Auto Scaling", "VPC"],
-    status: "Self-directed portfolio project",
-    href: "https://github.com/sherazgondal5212/aws-alb-autoscaling-ec2",
-  },
-  {
-    number: "05",
-    category: "Database & Cloud Security",
-    title: "AWS RDS Private Subnet & Backups",
-    description:
-      "A cloud infrastructure project focused on private database networking and backup-related configuration.",
-    technologies: ["Amazon RDS", "VPC", "Private Subnets", "AWS"],
-    status: "Self-directed portfolio project",
-    href: "https://github.com/sherazgondal5212/aws-rds-private-subnet-backups",
-  },
-  {
-    number: "06",
-    category: "Containerization",
-    title: "Docker & Application Deployment",
-    description:
-      "Container-based application work covering Docker images, application health checks and multi-container development workflows.",
-    technologies: ["Docker", "Docker Compose", "Flask", "Linux"],
-    status: "Self-directed portfolio work",
-    href: "https://github.com/sherazgondal5212",
-  },
+// [category, repo, title, description, tools]
+const projects: string[][] = [
+["Terraform","terraform-aws-ha-web-tier","Highly available web tier","Modular VPC, load balancer and Auto Scaling across two zones, with SSM instead of SSH.","Terraform, ALB, SSM"],
+["Terraform","aws-terraform-s3-remote-state-locking","Remote state with locking","Hardened S3 backend with native locking and a concurrent-run test.","Terraform, S3"],
+["Terraform","terraform-ec2-security-group","Hardened EC2 web server","Restricted SSH access, IMDSv2 and encrypted storage.","Terraform, EC2"],
+["Terraform","terraform-aws-vpc-module","Reusable VPC module","Modular AWS networking foundation.","Terraform, VPC"],
+["AWS","aws-rds-private-subnet-backups","Private RDS with backups","Encrypted MySQL in private subnets with automated backups.","RDS, Secrets Manager"],
+["AWS","aws-s3-cloudfront-oac-hosting","Private S3 site on CloudFront","Static hosting with Origin Access Control and a least-privilege deploy role.","S3, CloudFront, IAM"],
+["AWS","aws-alb-autoscaling-ec2","Load balancing and auto scaling","Health checks, self-healing and CloudWatch-based scaling.","ALB, EC2, CloudWatch"],
+["AWS","aws-custom-vpc-nat","Custom VPC with NAT","Public and private subnets with outbound-only access for private servers.","VPC, NAT Gateway"],
+["AWS","aws-vpc-networking-project","VPC networking and automation","Network build with automation scripts and clean-up.","VPC, Shell"],
+["AWS","aws-foundation-and-billing","AWS foundation and budgets","Secure starter setup with IAM and budget alerts.","IAM, Budgets"],
+["CI/CD","trivy-devsecops-pipeline","DevSecOps scanning pipeline","GitHub Actions scans Docker images with Trivy and blocks the build on high or critical vulnerabilities.","GitHub Actions, Trivy, Docker"],
+["CI/CD","aws-ecr-ci-pipeline","Keyless CI pipeline","GitHub Actions publishes images to Amazon ECR using OIDC.","GitHub Actions, ECR"],
+["DevOps","automated-lamp-stack-aws-ansible","Automated LAMP stack","One-command Apache, MySQL and PHP deployment on EC2.","Ansible, EC2"],
+["DevOps","Os-administration-automation","Linux administration scripts","Monitoring, backup and automation tasks.","Linux, Bash"],
+["Docker","aws-ecr-ec2-docker-deployment","Private image deployment","ECR image deployed to EC2 with IAM and SSM.","Docker, ECR, SSM"],
+["Docker","docker-compose-flask-postgres","Flask and PostgreSQL app","Multi-container app with private networking and health checks.","Compose, Python"],
+["Docker","docker-healthcheck-flask","Health-checked Flask API","Gunicorn, a non-root user and a tested failure case.","Docker, Flask"],
+["Docker","docker-nginx-automated-webapp","Nginx web app","Containerised site with automated verification scripts.","Docker, Nginx"]
 ];
 
-const capabilityGroups = [
-  {
-    number: "01",
-    title: "Web & Software Development",
-    intro:
-      "Digital experiences and application development for businesses, startups and growing organisations.",
-    services: [
-      "Business Website Development",
-      "Custom Web Applications",
-      "Frontend Development",
-      "Responsive Web Design",
-      "Landing Pages",
-      "API Integration",
-    ],
-    tools: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Python"],
-  },
-  {
-    number: "02",
-    title: "Cloud & DevOps Engineering",
-    intro:
-      "Cloud infrastructure, containerization and automation approaches for modern application environments.",
-    services: [
-      "AWS Cloud Infrastructure",
-      "Infrastructure as Code",
-      "CI/CD Pipeline Automation",
-      "Containerization",
-      "Cloud Architecture",
-      "Monitoring & Security Practices",
-    ],
-    tools: ["AWS", "Docker", "Kubernetes", "Terraform", "GitHub Actions", "Linux"],
-  },
-  {
-    number: "03",
-    title: "AI Automation & AI Business Solutions",
-    intro:
-      "Intelligent workflows and AI-powered business processes designed around practical operational needs.",
-    services: [
-      "AI Workflow Automation",
-      "AI Chatbot Solutions",
-      "Business Process Automation",
-      "Lead Management Workflows",
-      "Customer Support Automation",
-      "AI Agent Integrations",
-    ],
-    tools: ["n8n", "Make.com", "Zapier", "Botpress", "Voiceflow", "Relevance AI"],
-  },
-  {
-    number: "04",
-    title: "E-commerce & Digital Platforms",
-    intro:
-      "Online store experiences and digital platforms that support product discovery and customer journeys.",
-    services: [
-      "E-commerce Website Development",
-      "Online Store Setup",
-      "Store Customization",
-      "Product Catalogue Setup",
-      "Payment Integration",
-      "Store Management Solutions",
-    ],
-    tools: ["Shopify", "WooCommerce", "WordPress", "HTML", "CSS"],
-  },
-  {
-    number: "05",
-    title: "Digital Marketing & SEO",
-    intro:
-      "Search visibility and digital marketing solutions that help businesses strengthen their online presence.",
-    services: [
-      "Technical SEO",
-      "On-Page SEO",
-      "Keyword Research",
-      "Content Strategy",
-      "Website SEO Audits",
-      "Social Media Marketing",
-    ],
-    tools: ["Google Analytics", "Search Console", "SEO Tools", "WordPress"],
-  },
-  {
-    number: "06",
-    title: "UI/UX & Creative Design",
-    intro:
-      "Clear, consistent and user-focused visual experiences for websites and digital products.",
-    services: [
-      "Website UI Design",
-      "Landing Page Design",
-      "Wireframes & Prototypes",
-      "Website Redesign",
-      "Brand Identity",
-      "Digital Graphics",
-    ],
-    tools: ["Figma", "Canva", "UI Design", "Prototyping"],
-  },
-];
+const filters = ["All", "CI/CD", "AWS", "Terraform", "DevOps", "Docker"];
+const featured = ["terraform-aws-ha-web-tier", "trivy-devsecops-pipeline", "aws-ecr-ci-pipeline"];
 
-const skillGroups = [
-  {
-    title: "Cloud & Infrastructure",
-    items: ["AWS", "EC2", "VPC", "S3", "IAM", "ECR", "RDS", "ALB"],
-  },
-  {
-    title: "DevOps & Automation",
-    items: ["Docker", "Kubernetes", "Terraform", "GitHub Actions", "Ansible", "CI/CD"],
-  },
-  {
-    title: "Programming & Web",
-    items: ["Python", "JavaScript", "HTML", "CSS", "React", "Next.js"],
-  },
-  {
-    title: "Business & Digital",
-    items: ["SEO", "WordPress", "Shopify", "WooCommerce", "Figma", "Canva"],
-  },
-  {
-    title: "AI & Workflow Tools",
-    items: ["n8n", "Make.com", "Zapier", "Botpress", "Voiceflow", "Relevance AI"],
-  },
-];
-
-export const metadata = {
-  title: "Portfolio | Gondal Digital Agency",
-  description:
-    "Explore GDA's technical portfolio, self-directed engineering projects, digital capabilities and technology stack.",
-};
+const css = `
+.pf{--ink:#0c2233;--bg:#f5f8fa;--card:#fff;--line:#d5e0e7;--mute:#4f6676;--accent:#0b7285}
+.pf *{box-sizing:border-box;margin:0;padding:0}
+.pf{font:16px/1.6 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.pf a{color:var(--accent)}
+.pf .wrap{max-width:1120px;margin:auto;padding:0 20px}
+.pf header{background:var(--ink);color:#fff;padding:72px 0 56px}
+.pf h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;max-width:16ch}
+.pf header p{max-width:60ch;margin:18px 0 26px;color:#c5d6e0}
+.pf .btn{display:inline-block;background:#fff;color:var(--ink);padding:11px 20px;border-radius:6px;font-weight:600;text-decoration:none;margin:0 8px 8px 0}
+.pf .btn.alt{background:transparent;color:#fff;border:1px solid #6d8a9d}
+.pf section{padding:56px 0 0}
+.pf h2{font-size:1.8rem;margin-bottom:8px}
+.pf .note{color:var(--mute);max-width:70ch}
+.pf .filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.pf .filters button{font:inherit;padding:7px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;cursor:pointer}
+.pf .filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pf .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.pf article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.pf article[hidden]{display:none}
+.pf article h3{font-size:1.12rem;line-height:1.35}
+.pf article p{color:var(--mute);font-size:.95rem}
+.pf article small{font-weight:600}
+.pf article a{margin-top:auto;font-weight:600}
+.pf .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));column-gap:40px;margin-top:20px}
+.pf .skills div{border-top:2px solid var(--ink);padding:14px 0 26px}
+.pf .skills p{color:var(--mute)}
+.pf footer{margin-top:40px;background:var(--ink);color:#fff;padding:48px 0}
+.pf footer p{margin-bottom:18px}
+.pf :focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+.pf .path{margin-top:22px;padding-left:28px}
+.pf .path li{border-left:3px solid var(--accent);background:var(--card);padding:16px 20px;margin-bottom:12px}
+.pf .path li::marker{font-weight:700;color:var(--accent)}
+.pf .path p,.pf .path span{color:var(--mute)}
+.pf section{scroll-margin-top:60px}
+.pf header{background:radial-gradient(ellipse at 85% 0,#135e73,var(--ink) 65%)}
+.pf .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin-top:18px}
+.pf .feat p{color:var(--mute);margin:8px 0}
+.pf .feat p b{color:var(--ink)}
+.pf .feat ol{list-style:none;align-self:center;text-align:center}
+.pf .feat li{background:var(--ink);color:#fff;border-radius:8px;padding:10px}
+.pf .feat li+li::before{content:"↓";display:block;color:#8fdbe8}
+.pf #more{font:inherit;font-weight:600;margin-top:20px;padding:10px 20px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:6px;cursor:pointer}
+.pf #more[hidden]{display:none}
+.pf nav{background:var(--ink);border-bottom:1px solid #27445a}
+.pf nav .wrap{display:flex;flex-wrap:wrap;gap:6px 26px;padding-top:14px;padding-bottom:14px}
+.pf nav a{color:#c5d6e0;text-decoration:none;font-weight:600}
+.pf section{scroll-margin-top:90px}
+`;
 
 export default function PortfolioPage() {
+  const [active, setActive] = useState("All");
+  const [all, setAll] = useState(false);
+  const others = projects.filter(([, repo]) => !featured.includes(repo));
+  const shown =
+    active === "All"
+      ? all ? projects : others.slice(0, 6)
+      : projects.filter(([c]) => c === active);
+
   return (
-    <main className="overflow-hidden bg-[#080e1c] text-white">
-      {/* HERO */}
-      <section className="relative border-b border-white/10">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(200,169,110,0.16),transparent_48%)]" />
-        <div className="absolute -left-32 top-24 h-80 w-80 rounded-full bg-blue-500/10 blur-[120px]" />
+    <div className="pf">
+      <style>{css}</style>
+<nav aria-label="Portfolio sections"><div className="wrap">
+<a href="#featured">Featured</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="/contact">Contact</a>
+</div></nav>
+<header><div className="wrap">
+<h1>Secure cloud, automated delivery.</h1>
+<p>Muhammad Sheraz Gondal, Cloud and DevOps Engineer and founder of Gondal Digital Agency. AWS, Terraform, CI/CD and AI automation, with project code on GitHub.</p>
+<a className="btn" href="#projects">See projects</a>
+<a className="btn alt" href="https://www.gondaldigitalagency.com/contact">Discuss a project</a>
+</div></header>
 
-        <div className="relative mx-auto max-w-7xl px-6 py-24 sm:px-10 lg:py-32">
-          <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-3 rounded-full border border-[#c8a96e]/30 bg-[#c8a96e]/10 px-4 py-2">
-              <span className="h-2 w-2 rounded-full bg-[#c8a96e]" />
-              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#d8bd8c]">
-                Our Portfolio & Capabilities
-              </span>
-            </div>
+<div className="wrap">
+<section id="featured">
+<h2>Featured work</h2>
+<div className="feat"><div><h3>Highly available web tier</h3><p><b>Problem:</b> A single server is a single point of failure.</p><p><b>Solution:</b> Modular Terraform builds the VPC, load balancer and Auto Scaling group.</p><p><b>Result:</b> Private access through SSM, with no SSH.</p><a href="https://github.com/sherazgondal5212/terraform-aws-ha-web-tier">View code on GitHub</a></div><ol aria-label="Architecture flow"><li>Users</li><li>Load balancer</li><li>Auto Scaling in 2 zones</li></ol></div>
+<div className="feat"><div><h3>Security gate for container images</h3><p><b>Problem:</b> Vulnerable images can slip into a release.</p><p><b>Solution:</b> GitHub Actions scans each image and reports to the Security tab.</p><p><b>Result:</b> High or critical findings stop the pipeline.</p><a href="https://github.com/sherazgondal5212/trivy-devsecops-pipeline">View code on GitHub</a></div><ol aria-label="Architecture flow"><li>Code push</li><li>Build image</li><li>Trivy scan</li><li>Pass or block</li></ol></div>
+<div className="feat"><div><h3>Keyless delivery to Amazon ECR</h3><p><b>Problem:</b> Stored AWS keys can leak.</p><p><b>Solution:</b> GitHub Actions signs in with short-lived OIDC tokens.</p><p><b>Result:</b> No long-lived AWS keys stored in GitHub.</p><a href="https://github.com/sherazgondal5212/aws-ecr-ci-pipeline">View code on GitHub</a></div><ol aria-label="Architecture flow"><li>Code push</li><li>GitHub Actions</li><li>OIDC login</li><li>Amazon ECR</li></ol></div>
+</section>
 
-            <h1 className="mt-8 text-5xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
-              Technology that
-              <span className="block text-[#c8a96e]">Moves Business Forward.</span>
-            </h1>
+<section id="cloud-devops">
+<h2>Cloud and DevOps roadmap</h2>
+<p className="note">The path from containers to secure automated delivery. It covers skills I am building and applying, step by step.</p>
+<ol className="path">
+<li><h3>Docker and containers</h3><p>Dockerfiles, images, volumes, networks, Compose, Amazon ECR, multi-stage builds, health checks</p><a href="https://github.com/sherazgondal5212/aws-ecr-ec2-docker-deployment">See a related project</a></li>
+<li><h3>Kubernetes</h3><p>Pods, Deployments, Services, Ingress, ConfigMaps, Secrets, Helm, EKS, autoscaling, RBAC</p><span>Project coming soon</span></li>
+<li><h3>Terraform</h3><p>Providers, variables, remote S3 state, modules, workspaces, plan and apply, drift detection</p><a href="https://github.com/sherazgondal5212/terraform-aws-ha-web-tier">See a related project</a></li>
+<li><h3>AWS architecture</h3><p>VPC, subnets, NAT, IAM, EC2, S3, RDS, ALB, Auto Scaling, Route 53, HTTPS, CloudWatch, cost control</p><a href="https://github.com/sherazgondal5212/aws-alb-autoscaling-ec2">See a related project</a></li>
+<li><h3>DevSecOps</h3><p>GitHub Actions, Jenkins, Trivy, SonarQube, Secrets Manager, least privilege, Kyverno or OPA policies</p><a href="https://github.com/sherazgondal5212/trivy-devsecops-pipeline">See a related project</a></li>
+</ol>
+</section>
 
-            <p className="mt-8 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-              Explore our engineering projects, digital capabilities and
-              technology expertise across cloud infrastructure, software
-              development, AI automation and digital growth.
-            </p>
+<section id="projects">
+<h2>Projects</h2>
+<p className="note">These are self-directed portfolio projects, not paid client work.</p>
+<div className="filters">
+{filters.map((f) => (
+<button key={f} type="button" aria-pressed={f === active} onClick={() => setActive(f)}>{f}</button>
+))}
+</div>
+<div className="grid">
+{shown.map(([, repo, title, text, tools]) => (
+<article key={repo}>
+<h3>{title}</h3>
+<p>{text}</p>
+<small>{tools}</small>
+<a href={`https://github.com/sherazgondal5212/${repo}`} target="_blank" rel="noopener noreferrer">View code on GitHub</a>
+</article>
+))}
+</div>
+{active === "All" && (
+<button type="button" id="more" onClick={() => setAll(!all)}>{all ? "Show fewer projects" : "Show all projects"}</button>
+)}
+</section>
 
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link
-                href="#featured-projects"
-                className="rounded-full bg-[#c8a96e] px-7 py-4 text-sm font-semibold text-[#080e1c] transition hover:bg-[#dfc18d]"
-              >
-                Explore Our Work ↗
-              </Link>
-              <Link
-                href="/contact"
-                className="rounded-full border border-white/20 px-7 py-4 text-sm font-semibold transition hover:border-[#c8a96e] hover:text-[#c8a96e]"
-              >
-                Discuss a Project
-              </Link>
-            </div>
-          </div>
+<section id="skills">
+<h2>Beyond cloud</h2>
+<div className="skills">
+<div><h3>Web and app development</h3><p>Business websites, web apps, HTML, CSS, JavaScript, React, Next.js, Python, WordPress, mobile apps with Flutter</p></div>
+<div><h3>E-commerce</h3><p>Shopify, WooCommerce, store setup, Amazon FBA, Etsy and TikTok Shop management</p></div>
+<div><h3>AI and automation</h3><p>AI chatbots and receptionists, workflow automation, n8n, Make.com, Zapier, Botpress, Voiceflow</p></div>
+<div><h3>Marketing and SEO</h3><p>Technical and AI SEO, Google Business Profile, Meta, Google, TikTok and YouTube ads, social media, email marketing, analytics</p></div>
+<div><h3>Design and content</h3><p>UI/UX, branding, graphic design, video design, copywriting</p></div>
+</div>
+</section>
+<section id="experience">
+<h2>Experience and education</h2>
+<div className="skills">
+<div><h3>Founder and CEO</h3><p>Gondal Digital Agency, January 2021 to present</p></div>
+<div><h3>Cloud and DevOps Engineer</h3><p>June 2024 to present, Islamabad</p></div>
+<div><h3>BS Information Technology</h3><p>Riphah International University, 2021 to 2025, CGPA 3.62</p></div>
+<div><h3>Foundations of Project Management</h3><p>Google certificate, July 2026</p></div>
+</div>
+</section>
+</div>
 
-          <div className="mt-20 grid grid-cols-2 gap-8 border-t border-white/10 pt-8 sm:grid-cols-4">
-            {[
-              ["Engineering", "Project Focus"],
-              ["Digital", "Business Solutions"],
-              ["AI & Automation", "Emerging Technology"],
-              ["Global", "Business Direction"],
-            ].map(([value, label]) => (
-              <div key={label}>
-                <p className="text-xl font-semibold text-[#c8a96e] sm:text-2xl">
-                  {value}
-                </p>
-                <p className="mt-2 text-sm text-slate-400">{label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PORTFOLIO INTRO */}
-      <section className="mx-auto max-w-7xl px-6 py-24 sm:px-10">
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-end">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#c8a96e]">
-              Selected Work
-            </p>
-            <h2 className="mt-5 text-3xl font-semibold leading-tight sm:text-5xl">
-              Practical projects.
-              <span className="block text-slate-400">Documented engineering.</span>
-            </h2>
-          </div>
-          <p className="max-w-xl leading-8 text-slate-400">
-            Our featured work highlights hands-on technical implementations,
-            experimentation and documented learning. Each project is
-            presented transparently, with links to its source repository.
-          </p>
-        </div>
-      </section>
-
-      {/* FEATURED PROJECTS */}
-      <section id="featured-projects" className="mx-auto max-w-7xl px-6 pb-24 sm:px-10">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#c8a96e]">
-              Engineering Portfolio
-            </p>
-            <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">
-              Featured Projects
-            </h2>
-          </div>
-          <a
-            href="https://github.com/sherazgondal5212"
-            target="_blank"
-            rel="noreferrer"
-            className="text-sm font-semibold text-[#c8a96e] transition hover:text-white"
-          >
-            Explore GitHub Profile ↗
-          </a>
-        </div>
-
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {projects.map((project) => (
-            <article
-              key={project.number}
-              className="group flex flex-col rounded-2xl border border-white/10 bg-white/[0.025] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#c8a96e]/50 hover:bg-white/[0.045]"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-sm tracking-widest text-[#c8a96e]">
-                  PROJECT / {project.number}
-                </span>
-                <span className="text-xl text-[#c8a96e]">↗</span>
-              </div>
-
-              <p className="mt-8 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
-                {project.category}
-              </p>
-              <h3 className="mt-3 text-xl font-semibold leading-snug">
-                {project.title}
-              </h3>
-              <p className="mt-4 flex-1 text-sm leading-7 text-slate-400">
-                {project.description}
-              </p>
-
-              <div className="mt-6 flex flex-wrap gap-2">
-                {project.technologies.map((technology) => (
-                  <span
-                    key={technology}
-                    className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-slate-300"
-                  >
-                    {technology}
-                  </span>
-                ))}
-              </div>
-
-              <div className="mt-7 border-t border-white/10 pt-5">
-                <p className="text-xs text-[#d8bd8c]">{project.status}</p>
-                <a
-                  href={project.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white transition group-hover:text-[#c8a96e]"
-                >
-                  View Project on GitHub <span>↗</span>
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <p className="mt-8 text-xs leading-6 text-slate-500">
-          Project descriptions reflect portfolio implementations and
-          self-directed work. They are not presented as paid client deployments.
-          Please visit each repository for its available documentation and evidence.
-        </p>
-      </section>
-
-      {/* CAPABILITIES */}
-      <section className="border-y border-white/10 bg-[#0c1424]">
-        <div className="mx-auto max-w-7xl px-6 py-24 sm:px-10">
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#c8a96e]">
-              Beyond the Portfolio
-            </p>
-            <h2 className="mt-5 text-3xl font-semibold leading-tight sm:text-5xl">
-              One agency.
-              <span className="block text-[#c8a96e]">Multiple technology capabilities.</span>
-            </h2>
-            <p className="mt-6 leading-8 text-slate-400">
-              Businesses need more than one technology discipline. GDA brings
-              together a broad range of digital and technology service
-              capabilities to help clients plan their next step.
-            </p>
-          </div>
-
-          <div className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {capabilityGroups.map((group) => (
-              <article
-                key={group.number}
-                className="rounded-2xl border border-white/10 bg-[#080e1c] p-7 transition hover:border-[#c8a96e]/40"
-              >
-                <span className="text-sm tracking-widest text-[#c8a96e]">
-                  CAPABILITY / {group.number}
-                </span>
-                <h3 className="mt-6 text-xl font-semibold leading-snug">
-                  {group.title}
-                </h3>
-                <p className="mt-4 text-sm leading-7 text-slate-400">
-                  {group.intro}
-                </p>
-
-                <div className="mt-7 border-t border-white/10 pt-6">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
-                    Service Areas
-                  </p>
-                  <ul className="mt-4 space-y-3">
-                    {group.services.map((service) => (
-                      <li
-                        key={service}
-                        className="flex items-start gap-3 text-sm text-slate-300"
-                      >
-                        <span className="mt-0.5 text-[#c8a96e]">✦</span>
-                        {service}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-7 border-t border-white/10 pt-6">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
-                    Related Technologies
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {group.tools.map((tool) => (
-                      <span
-                        key={tool}
-                        className="rounded-full bg-white/[0.06] px-3 py-1.5 text-xs text-slate-300"
-                      >
-                        {tool}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <Link
-                  href="/contact"
-                  className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#c8a96e] hover:text-white"
-                >
-                  Discuss This Capability <span>→</span>
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* TECHNOLOGY STACK */}
-      <section className="mx-auto max-w-7xl px-6 py-24 sm:px-10">
-        <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#c8a96e]">
-            Technology Ecosystem
-          </p>
-          <h2 className="mt-5 text-3xl font-semibold sm:text-5xl">
-            Tools behind the solutions.
-          </h2>
-          <p className="mt-6 leading-8 text-slate-400">
-            A broad technology ecosystem across infrastructure, development,
-            automation and digital business. Specific tools are selected
-            according to each project's requirements.
-          </p>
-        </div>
-
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
-          {skillGroups.map((group) => (
-            <div
-              key={group.title}
-              className="rounded-2xl border border-white/10 bg-white/[0.025] p-7"
-            >
-              <h3 className="text-lg font-semibold">{group.title}</h3>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-full border border-[#c8a96e]/20 bg-[#c8a96e]/[0.07] px-4 py-2 text-sm text-[#e4d2ae]"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <p className="mt-6 text-xs leading-6 text-slate-500">
-          Technology names indicate tools within GDA's technology ecosystem.
-          They should not be interpreted as proof of certification or equal
-          hands-on proficiency in every tool.
-        </p>
-      </section>
-
-      {/* WORKING PRINCIPLES */}
-      <section className="border-y border-white/10 bg-[#0c1424]">
-        <div className="mx-auto max-w-7xl px-6 py-24 sm:px-10">
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#c8a96e]">
-              How We Approach Projects
-            </p>
-            <h2 className="mt-5 text-3xl font-semibold sm:text-5xl">
-              Clear thinking.
-              <span className="block text-slate-400">Purposeful execution.</span>
-            </h2>
-          </div>
-
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ["01", "Understand", "Learn about your business, goals and technical requirements."],
-              ["02", "Plan", "Define a practical solution, scope and delivery approach."],
-              ["03", "Develop", "Build the agreed solution with attention to quality and clarity."],
-              ["04", "Review", "Test the work, review requirements and identify improvements."],
-            ].map(([number, title, description]) => (
-              <div
-                key={number}
-                className="border-l border-[#c8a96e]/40 pl-6"
-              >
-                <span className="text-sm tracking-widest text-[#c8a96e]">
-                  {number}
-                </span>
-                <h3 className="mt-5 text-xl font-semibold">{title}</h3>
-                <p className="mt-3 text-sm leading-7 text-slate-400">
-                  {description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FINAL CTA */}
-      <section className="px-6 py-24 sm:px-10">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#c8a96e]/25 bg-[#101b2d] px-7 py-16 text-center sm:px-14 sm:py-20">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(200,169,110,0.14),transparent_65%)]" />
-          <div className="relative mx-auto max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#c8a96e]">
-              Your Next Project Starts Here
-            </p>
-            <h2 className="mt-6 text-3xl font-semibold leading-tight sm:text-5xl">
-              Have an idea?
-              <span className="block text-[#c8a96e]">Let's make it happen.</span>
-            </h2>
-            <p className="mx-auto mt-6 max-w-xl leading-8 text-slate-300">
-              Tell us what your business needs. Let's discuss the right
-              technology, digital strategy or automation solution for your goals.
-            </p>
-            <div className="mt-9 flex flex-wrap justify-center gap-4">
-              <Link
-                href="/contact"
-                className="rounded-full bg-[#c8a96e] px-8 py-4 text-sm font-semibold text-[#080e1c] transition hover:bg-[#dfc18d]"
-              >
-                Start a Conversation ↗
-              </Link>
-              <a
-                href="https://github.com/sherazgondal5212"
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-white/20 px-8 py-4 text-sm font-semibold text-white transition hover:border-[#c8a96e] hover:text-[#c8a96e]"
-              >
-                Visit GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+<footer><div className="wrap">
+<h2>Have a project in mind?</h2>
+<p>Email <a style={{ color: "#8fdbe8" }} href="mailto:info@gondaldigitalagency.com">info@gondaldigitalagency.com</a></p>
+<a className="btn" href="https://github.com/sherazgondal5212">View GitHub profile</a>
+<a className="btn alt" href="https://www.linkedin.com/in/sherazgondal">Connect on LinkedIn</a>
+</div></footer>
+    </div>
   );
 }
