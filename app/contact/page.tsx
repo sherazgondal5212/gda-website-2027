@@ -1,443 +1,182 @@
+"use client";
 
-import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Mail,
-  MapPin,
-  Phone,
-  MessageCircle,
-  Globe,
-  Clock3,
-  Send,
-  ShieldCheck,
-  Building2,
-} from "lucide-react";
+import { useState, type FormEvent } from "react";
 
-const phone = "+923088001980";
-const email = "info@gondaldigitalagency.com";
-const website = "https://www.gondaldigitalagency.com";
-const whatsapp = `https://wa.me/923088001980?text=${encodeURIComponent(
-  "Hello Gondal Digital Agency! I would like to discuss a project and learn more about your services."
-)}`;
+// Paste your form service URL here (for example https://formspree.io/f/yourId)
+const FORM_ENDPOINT: string = "";
+const EMAIL = "info@gondaldigitalagency.com";
+const PHONE = "+92 308 8001980";
+const WA = "https://wa.me/923088001980?text=";
+const hello = WA + encodeURIComponent("Hello Gondal Digital Agency! I would like to discuss a project.");
 
-const services = [
-  "Cloud & DevOps Engineering",
-  "Web & Software Development",
-  "AI Automation & AI Business Solutions",
-  "E-commerce & Digital Platforms",
-  "Digital Marketing & SEO",
-  "UI/UX & Creative Design",
-  "Other / Not Sure Yet",
+const channels = [
+  ["WhatsApp", PHONE, "Start chat", hello],
+  ["Phone", PHONE, "Call now", "tel:+923088001980"],
+  ["Email", EMAIL, "Send email", "mailto:" + EMAIL],
 ];
 
-const budgets = [
-  "Under $500",
-  "$500 – $1,000",
-  "$1,000 – $3,000",
-  "$3,000 – $5,000",
-  "$5,000+",
-  "Let's Discuss",
+const services = ["Cloud and DevOps", "Cybersecurity", "Networking", "AI automation", "Software or web development", "SaaS product", "Digital marketing", "SEO", "Design or video", "E-commerce", "IT consulting", "Something else"];
+const budgets = ["Not sure yet", "Under $500", "$500 to $2,000", "$2,000 to $10,000", "Above $10,000"];
+
+const faqs = [
+  ["What should I include?", "Your goal, the problem you face, any existing website or system, and your preferred timeline."],
+  ["Do you work with clients outside Pakistan?", "Yes, international inquiries are welcome."],
+  ["What happens next?", "We review your requirements and discuss scope and next steps with you."],
 ];
+
+const css = `
+.ct{--ink:#0c2233;--mute:#4f6676;--line:#d5e0e7;--teal:#0b7285;background:#f5f8fa;color:var(--ink);line-height:1.6}
+.ct *{box-sizing:border-box;margin:0;padding:0}
+.ct .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.ct .hero{background:radial-gradient(ellipse at 85% 0,#135e73,var(--ink) 65%);color:#fff;padding:80px 0 110px}
+.ct h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.05;max-width:14ch}
+.ct .hero p{max-width:56ch;margin-top:18px;color:#c5d6e0}
+.ct a{color:var(--teal);font-weight:600}
+.ct .channels{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:-56px}
+.ct .channel{background:#fff;border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:14px;padding:24px;box-shadow:0 14px 30px rgba(12,34,51,.1);overflow-wrap:anywhere}
+.ct section{padding-top:64px;scroll-margin-top:90px}
+.ct h2{font-size:2rem;line-height:1.2;margin-bottom:8px}
+.ct .mute{color:var(--mute)}
+.ct form{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;margin-top:24px;box-shadow:0 18px 45px rgba(12,34,51,.1)}
+.ct label{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.ct input,.ct select,.ct textarea{font:inherit;font-weight:400;color:var(--ink);background:#fff;border:1px solid #9fb3bf;border-radius:8px;padding:11px;width:100%}
+.ct .full{grid-column:1/-1}
+.ct .trap{display:none}
+.ct button{font:inherit;font-weight:600;padding:12px 24px;border:0;border-radius:8px;background:var(--teal);color:#fff;cursor:pointer}
+.ct details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-top:12px}
+.ct summary{cursor:pointer;font-weight:600}
+.ct .end{padding-bottom:72px}
+.ct :focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+.ct .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.ct .cta{padding:12px 22px;border-radius:8px;background:#fff;color:var(--ink);text-decoration:none}
+.ct .cta.ghost{background:transparent;color:#fff;border:1px solid #6d8a9d}
+.ct .layout{display:flex;flex-wrap:wrap;gap:20px;margin-top:24px;align-items:stretch}
+.ct .layout aside{flex:1 1 260px;background:var(--ink);color:#fff;border-radius:16px;padding:28px}
+.ct .layout aside ol{padding-left:20px;margin:18px 0 28px;color:#c5d6e0}
+.ct .layout aside li{margin-bottom:14px}
+.ct .layout form{flex:3 1 480px;margin:0;border-top:5px solid var(--teal);min-width:0}
+.ct button.wa{margin-left:10px;background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.ct .channel{transition:transform .2s}
+.ct .channel:hover{transform:translateY(-3px)}
+@media (max-width:560px){.ct .layout form{flex-basis:100%;padding:20px;grid-template-columns:1fr}.ct button.wa{margin:10px 0 0}}
+`;
 
 export default function ContactPage() {
+  const [status, setStatus] = useState("");
+  const [sending, setSending] = useState(false);
+
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    if (!FORM_ENDPOINT) {
+      const body = Array.from(data.entries())
+        .filter(([k]) => k !== "_gotcha")
+        .map(([k, v]) => `${k}: ${v}`)
+        .join("\n");
+      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Project inquiry")}&body=${encodeURIComponent(body)}`;
+      setStatus(`Your email app should open. Press Send there to finish, or email ${EMAIL}.`);
+      return;
+    }
+
+    setSending(true);
+    setStatus("");
+    try {
+      const res = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error();
+      form.reset();
+      setStatus("Inquiry sent. Thank you for contacting us.");
+    } catch {
+      setStatus(`Your inquiry was not sent. Please try again or email ${EMAIL}.`);
+    } finally {
+      setSending(false);
+    }
+  }
+
+  function sendWhatsApp(form: HTMLFormElement | null) {
+    if (!form || !form.reportValidity()) return;
+    const text = Array.from(new FormData(form).entries())
+      .filter(([k, v]) => k !== "_gotcha" && v)
+      .map(([k, v]) => `${k}: ${v}`)
+      .join("\n");
+    window.open(WA + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+    setStatus("WhatsApp should open in a new tab. Press Send there to finish.");
+  }
+
   return (
-    <main className="min-h-screen overflow-hidden bg-[#080F1C] text-white">
-      {/* HERO */}
-      <section className="relative border-b border-white/10">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(196,163,104,0.13),transparent_45%)]" />
-
-        <div className="relative mx-auto max-w-7xl px-6 pb-20 pt-24 md:px-10 md:pb-28 md:pt-32">
-          <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#C9AD7A]/30 bg-[#C9AD7A]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#DCC69F]">
-            <span className="h-2 w-2 rounded-full bg-[#DCC69F]" />
-            Let's Build Something Great
-          </div>
-
-          <div className="grid gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
-            <div>
-              <h1 className="max-w-4xl text-5xl font-semibold leading-[1.08] tracking-tight md:text-7xl">
-                Let's start a
-                <span className="block text-[#D6BD91]">
-                  conversation.
-                </span>
-              </h1>
-
-              <p className="mt-8 max-w-2xl text-base leading-8 text-slate-400 md:text-lg">
-                Have a project, business challenge, or an idea worth
-                building? Tell us what you have in mind. Gondal Digital
-                Agency is ready to explore the right digital solution
-                with you.
-              </p>
-
-              <div className="mt-10 flex flex-wrap gap-4">
-                <a
-                  href="#contact-form"
-                  className="inline-flex items-center gap-3 rounded-full bg-[#D6BD91] px-7 py-4 text-sm font-semibold text-[#101827] transition hover:bg-[#E7D3AF]"
-                >
-                  Start Your Project
-                  <ArrowRight size={17} />
-                </a>
-
-                <a
-                  href={whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 rounded-full border border-white/15 px-7 py-4 text-sm font-semibold text-white transition hover:border-[#25D366] hover:text-[#25D366]"
-                >
-                  <MessageCircle size={18} />
-                  WhatsApp Us
-                </a>
-              </div>
-            </div>
-
-            <div className="rounded-3xl border border-white/10 bg-white/[0.035] p-7 md:p-9">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D6BD91]">
-                Direct Connection
-              </p>
-
-              <h2 className="mt-5 text-2xl font-semibold">
-                Good projects begin with a conversation.
-              </h2>
-
-              <p className="mt-4 text-sm leading-7 text-slate-400">
-                Reach out through your preferred channel. Share your
-                requirements and we will discuss the next steps.
-              </p>
-
-              <div className="mt-8 flex items-center gap-3 border-t border-white/10 pt-6">
-                <Clock3 className="text-[#D6BD91]" size={19} />
-                <span className="text-sm text-slate-300">
-                  International inquiries welcome
-                </span>
-              </div>
-            </div>
+    <div className="ct">
+      <style>{css}</style>
+      <header className="hero">
+        <div className="wrap">
+          <h1>Let&apos;s start a conversation.</h1>
+          <p>Have a project or a business challenge? Tell us what you have in mind. We are based in Islamabad and welcome international inquiries.</p>
+          <div className="actions">
+            <a className="cta" href="#contact-form">Start your project</a>
+            <a className="cta ghost" href={hello}>Chat on WhatsApp</a>
           </div>
         </div>
-      </section>
+      </header>
 
-      {/* CONTACT INFORMATION */}
-      <section className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28">
-        <div className="mb-12 max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D6BD91]">
-            Get in Touch
-          </p>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">
-            Connect with our team.
-          </h2>
-          <p className="mt-5 leading-8 text-slate-400">
-            Choose the contact method that works best for you.
-            We welcome project inquiries and business collaborations.
-          </p>
+      <div className="wrap">
+        <div className="channels">
+          {channels.map(([name, value, action, href]) => (
+            <div className="channel" key={name}>
+              <h3>{name}</h3>
+              <p className="mute">{value}</p>
+              <a href={href}>{action}</a>
+            </div>
+          ))}
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <a
-            href={`tel:${phone}`}
-            className="group rounded-2xl border border-white/10 bg-white/[0.035] p-7 transition hover:-translate-y-1 hover:border-[#D6BD91]/50"
-          >
-            <Phone className="text-[#D6BD91]" size={25} />
-            <h3 className="mt-7 font-semibold">Call Us</h3>
-            <p className="mt-3 text-sm text-slate-400">
-              +92 308 8001980
-            </p>
-            <span className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-[#D6BD91]">
-              Call Now <ArrowUpRight size={15} />
-            </span>
-          </a>
-
-          <a
-            href={whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group rounded-2xl border border-white/10 bg-white/[0.035] p-7 transition hover:-translate-y-1 hover:border-[#25D366]/50"
-          >
-            <MessageCircle className="text-[#25D366]" size={25} />
-            <h3 className="mt-7 font-semibold">WhatsApp</h3>
-            <p className="mt-3 text-sm text-slate-400">
-              Direct business chat
-            </p>
-            <span className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-[#25D366]">
-              Start Chat <ArrowUpRight size={15} />
-            </span>
-          </a>
-
-          <a
-            href={`mailto:${email}`}
-            className="group rounded-2xl border border-white/10 bg-white/[0.035] p-7 transition hover:-translate-y-1 hover:border-[#D6BD91]/50"
-          >
-            <Mail className="text-[#D6BD91]" size={25} />
-            <h3 className="mt-7 font-semibold">Email Us</h3>
-            <p className="mt-3 break-all text-sm text-slate-400">
-              {email}
-            </p>
-            <span className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-[#D6BD91]">
-              Send Email <ArrowUpRight size={15} />
-            </span>
-          </a>
-
-          <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-7">
-            <MapPin className="text-[#D6BD91]" size={25} />
-            <h3 className="mt-7 font-semibold">Our Location</h3>
-            <p className="mt-3 text-sm text-slate-400">
-              Islamabad, Pakistan
-            </p>
-            <span className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-[#D6BD91]">
-              Global Reach <Globe size={15} />
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* CONTACT FORM */}
-      <section
-        id="contact-form"
-        className="border-y border-white/10 bg-[#0D1727]"
-      >
-        <div className="mx-auto grid max-w-7xl gap-14 px-6 py-20 md:px-10 md:py-28 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D6BD91]">
-              Project Inquiry
-            </p>
-
-            <h2 className="mt-4 text-3xl font-semibold leading-tight md:text-5xl">
-              Tell us about
-              <span className="block text-[#D6BD91]">
-                your next project.
-              </span>
-            </h2>
-
-            <p className="mt-6 leading-8 text-slate-400">
-              Provide a few details about your goals, requirements,
-              and expectations. The information will be prepared
-              in an email for you to send.
-            </p>
-
-            <div className="mt-10 space-y-5">
-              <div className="flex items-start gap-4">
-                <ShieldCheck className="mt-1 text-[#D6BD91]" size={21} />
-                <div>
-                  <h3 className="font-medium">Clear Communication</h3>
-                  <p className="mt-1 text-sm leading-6 text-slate-400">
-                    Discuss requirements and scope before moving forward.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <Building2 className="mt-1 text-[#D6BD91]" size={21} />
-                <div>
-                  <h3 className="font-medium">Business-Focused Solutions</h3>
-                  <p className="mt-1 text-sm leading-6 text-slate-400">
-                    Explore practical solutions aligned with your goals.
-                  </p>
-                </div>
-              </div>
+        <section id="contact-form">
+          <h2>Tell us about your project</h2>
+          <p className="mute">Fields marked * are required.</p>
+          <div className="layout">
+          <aside>
+            <h3>What happens after you write</h3>
+            <ol>
+              <li>We review your goals and requirements.</li>
+              <li>We discuss questions and scope with you.</li>
+              <li>We agree the next steps before any work begins.</li>
+            </ol>
+            <p>Prefer to talk? Call {PHONE}.</p>
+          </aside>
+          <form onSubmit={submit}>
+            <label>Full name *<input name="name" required autoComplete="name" /></label>
+            <label>Business email *<input name="email" type="email" required autoComplete="email" /></label>
+            <label>Company<input name="company" autoComplete="organization" /></label>
+            <label>Country<input name="country" autoComplete="country-name" /></label>
+            <label>Service required *
+              <select name="service" required defaultValue="">
+                <option value="" disabled>Select a service</option>
+                {services.map((s) => <option key={s}>{s}</option>)}
+              </select>
+            </label>
+            <label>Estimated budget
+              <select name="budget">
+                {budgets.map((b) => <option key={b}>{b}</option>)}
+              </select>
+            </label>
+            <label className="full">Project details *<textarea name="details" rows={6} required maxLength={1500} /></label>
+            <input className="trap" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+            <div className="full">
+              <button type="submit" disabled={sending}>{sending ? "Sending…" : "Send inquiry"}</button>
+              <button type="button" className="wa" onClick={(e) => sendWhatsApp(e.currentTarget.form)}>Send via WhatsApp</button>
+              <p className="mute">We use your details only to reply to your inquiry.</p>
+              <p role="status">{status}</p>
             </div>
-          </div>
-
-          <form
-            action={`mailto:${email}`}
-            method="GET"
-            encType="text/plain"
-            className="rounded-3xl border border-white/10 bg-[#101C2E] p-6 md:p-9"
-          >
-            <div className="grid gap-6 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="name"
-                  className="mb-2 block text-sm font-medium text-slate-300"
-                >
-                  Full Name *
-                </label>
-                <input
-                  id="name"
-                  name="Name"
-                  type="text"
-                  placeholder="Your full name"
-                  required
-                  className="w-full rounded-xl border border-white/10 bg-[#091322] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-[#D6BD91]"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="email"
-                  className="mb-2 block text-sm font-medium text-slate-300"
-                >
-                  Business Email *
-                </label>
-                <input
-                  id="email"
-                  name="Email"
-                  type="email"
-                  placeholder="you@company.com"
-                  required
-                  className="w-full rounded-xl border border-white/10 bg-[#091322] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-[#D6BD91]"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="company"
-                  className="mb-2 block text-sm font-medium text-slate-300"
-                >
-                  Company / Organization
-                </label>
-                <input
-                  id="company"
-                  name="Company"
-                  type="text"
-                  placeholder="Company name"
-                  className="w-full rounded-xl border border-white/10 bg-[#091322] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-[#D6BD91]"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="country"
-                  className="mb-2 block text-sm font-medium text-slate-300"
-                >
-                  Country
-                </label>
-                <input
-                  id="country"
-                  name="Country"
-                  type="text"
-                  placeholder="Your country"
-                  className="w-full rounded-xl border border-white/10 bg-[#091322] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-[#D6BD91]"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="service"
-                  className="mb-2 block text-sm font-medium text-slate-300"
-                >
-                  Service Required *
-                </label>
-                <select
-                  id="service"
-                  name="Service"
-                  required
-                  defaultValue=""
-                  className="w-full rounded-xl border border-white/10 bg-[#091322] px-4 py-3.5 text-sm text-slate-300 outline-none focus:border-[#D6BD91]"
-                >
-                  <option value="" disabled>
-                    Select a service
-                  </option>
-                  {services.map((service) => (
-                    <option key={service} value={service}>
-                      {service}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="budget"
-                  className="mb-2 block text-sm font-medium text-slate-300"
-                >
-                  Estimated Budget
-                </label>
-                <select
-                  id="budget"
-                  name="Budget"
-                  defaultValue=""
-                  className="w-full rounded-xl border border-white/10 bg-[#091322] px-4 py-3.5 text-sm text-slate-300 outline-none focus:border-[#D6BD91]"
-                >
-                  <option value="" disabled>
-                    Select your budget
-                  </option>
-                  {budgets.map((budget) => (
-                    <option key={budget} value={budget}>
-                      {budget}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="sm:col-span-2">
-                <label
-                  htmlFor="details"
-                  className="mb-2 block text-sm font-medium text-slate-300"
-                >
-                  Project Details *
-                </label>
-                <textarea
-                  id="details"
-                  name="Project Details"
-                  rows={6}
-                  required
-                  placeholder="Tell us about your project, business goals, requirements and expected timeline..."
-                  className="w-full resize-y rounded-xl border border-white/10 bg-[#091322] px-4 py-3.5 text-sm leading-7 text-white outline-none transition placeholder:text-slate-600 focus:border-[#D6BD91]"
-                />
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              className="mt-8 inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#D6BD91] px-7 py-4 text-sm font-semibold text-[#101827] transition hover:bg-[#E7D3AF]"
-            >
-              Prepare Email Inquiry
-              <Send size={17} />
-            </button>
-
-            <p className="mt-4 text-center text-xs leading-6 text-slate-500">
-              This form opens your default email application. It does
-              not directly submit information to a server.
-            </p>
           </form>
-        </div>
-      </section>
+          </div>
+        </section>
 
-      {/* FINAL CTA */}
-      <section className="mx-auto max-w-7xl px-6 py-20 text-center md:px-10 md:py-28">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D6BD91]">
-          Your Next Step Starts Here
-        </p>
-
-        <h2 className="mx-auto mt-5 max-w-3xl text-3xl font-semibold leading-tight md:text-5xl">
-          Let's turn your ideas into
-          <span className="text-[#D6BD91]"> meaningful digital solutions.</span>
-        </h2>
-
-        <p className="mx-auto mt-6 max-w-2xl leading-8 text-slate-400">
-          Connect with Gondal Digital Agency to explore your next
-          technology, automation, or digital growth project.
-        </p>
-
-        <div className="mt-9 flex flex-wrap justify-center gap-4">
-          <a
-            href={whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 rounded-full bg-[#25D366] px-7 py-4 text-sm font-semibold text-[#062B18] transition hover:bg-[#45E17D]"
-          >
-            <MessageCircle size={18} />
-            Chat on WhatsApp
-          </a>
-
-          <a
-            href={`mailto:${email}`}
-            className="inline-flex items-center gap-3 rounded-full border border-white/15 px-7 py-4 text-sm font-semibold text-white transition hover:border-[#D6BD91] hover:text-[#D6BD91]"
-          >
-            Email Our Agency
-            <ArrowUpRight size={17} />
-          </a>
-        </div>
-
-        <div className="mt-14 border-t border-white/10 pt-8">
-          <a
-            href={website}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm text-slate-500 transition hover:text-[#D6BD91]"
-          >
-            www.gondaldigitalagency.com
-          </a>
-        </div>
-      </section>
-    </main>
+        <section className="end">
+          <h2>Common questions</h2>
+          {faqs.map(([q, a]) => (
+            <details key={q}><summary>{q}</summary><p className="mute">{a}</p></details>
+          ))}
+        </section>
+      </div>
+    </div>
   );
 }
