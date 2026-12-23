@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
@@ -10,6 +9,9 @@ const GA_MEASUREMENT_ID = "G-2FTWY1ZT02";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://gondaldigitalagency.com"),
+  verification: {
+    google: "frBVi3OU0YN5CBIwEM2acOayGYHpV03i2tZalNekPLc",
+  },
   title: {
     default: "Gondal Digital Agency | Innovating Today. Building Tomorrow.",
     template: "%s | Gondal Digital Agency",
