@@ -1,77 +1,73 @@
 
-import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Cloud,
-  Code2,
-  Cpu,
-  Globe2,
-  Layers3,
-  Lightbulb,
-  ShieldCheck,
-  Target,
-  Compass,
-  Workflow,
-  Sparkles,
-  CheckCircle2,
-} from "lucide-react";
+import type { Metadata } from "next";
 
-const capabilities = [
+export const metadata: Metadata = {
+  title: { absolute: "About Us | Gondal Digital Agency" },
+  description:
+    "Discover Gondal Digital Agency — a global-minded digital solutions agency based in Islamabad, Pakistan.",
+};
+
+const facts = [
+  { icon: "▦", label: "Established", value: "2021" },
+  { icon: "◆", label: "Location", value: "Islamabad, Pakistan" },
+  { icon: "◎", label: "Market focus", value: "Global businesses" },
+];
+
+const services = [
   {
-    title: "Cloud & DevOps Engineering",
+    icon: "☁",
+    title: "Cloud and DevOps engineering",
     description:
-      "Cloud infrastructure, CI/CD, automation, containers and modern deployment practices.",
-    icon: Cloud,
+      "Cloud infrastructure, CI/CD, automation, containers and modern deployment.",
   },
   {
-    title: "Web & Software Development",
+    icon: "</>",
+    title: "Web and software development",
     description:
-      "Modern websites, applications and digital platforms built around business needs.",
-    icon: Code2,
+      "Websites, applications and digital platforms built around business needs.",
   },
   {
-    title: "AI Automation & AI Business Solutions",
+    icon: "▦",
+    title: "AI automation and business solutions",
     description:
-      "Intelligent workflows, AI-powered processes and business automation opportunities.",
-    icon: Cpu,
+      "Intelligent workflows and AI-powered processes.",
   },
   {
-    title: "Digital Growth & Creative",
+    icon: "↗",
+    title: "Digital growth and creative",
     description:
-      "Digital marketing, SEO, e-commerce, user experience and creative digital solutions.",
-    icon: Layers3,
+      "Marketing, SEO, e-commerce, user experience and creative work.",
   },
 ];
 
 const values = [
   {
-    title: "Purpose Before Technology",
+    icon: "◎",
+    title: "Purpose before technology",
     description:
-      "We begin with the business challenge and explore the technology that makes sense.",
-    icon: Target,
+      "We begin with the business challenge and then choose what makes sense.",
   },
   {
-    title: "Clarity & Transparency",
+    icon: "◇",
+    title: "Clarity and transparency",
     description:
-      "Clear communication, realistic expectations and honest project discussions.",
-    icon: ShieldCheck,
+      "Clear communication, realistic expectations and honest discussions.",
   },
   {
-    title: "Continuous Innovation",
+    icon: "♧",
+    title: "Continuous innovation",
     description:
-      "We explore modern tools and evolving digital practices to identify better solutions.",
-    icon: Lightbulb,
+      "We explore modern tools to find better solutions.",
   },
   {
-    title: "Long-Term Thinking",
+    icon: "⇄",
+    title: "Long-term thinking",
     description:
-      "We value maintainable, adaptable and practical digital solutions.",
-    icon: Workflow,
+      "We value maintainable, adaptable and practical solutions.",
   },
 ];
 
-const process = [
+const steps = [
   "Understand the business objective",
   "Define scope and requirements",
   "Select suitable technologies",
@@ -79,385 +75,523 @@ const process = [
   "Review, test and refine",
 ];
 
+const css = `
+.ab{
+  --navy:#061326;
+  --navy2:#0b1d35;
+  --navy3:#102744;
+  --gold:#d8b574;
+  --gold2:#f3d69c;
+  --white:#ffffff;
+  --muted:#bdc9d8;
+  --line:rgba(216,181,116,.24);
+  background:var(--navy);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  overflow:hidden;
+  line-height:1.65;
+}
+.ab *{box-sizing:border-box}
+.ab .wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+
+.ab .gold{color:var(--gold2)}
+.ab .eyebrow{
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:15px;
+}
+.ab .section-title{
+  font-family:Georgia,serif;
+  font-size:clamp(27px,3vw,39px);
+  line-height:1.2;
+  letter-spacing:-.7px;
+  margin-bottom:30px;
+}
+.ab .section-title:after{
+  content:"";
+  display:block;
+  width:55px;
+  height:3px;
+  margin-top:15px;
+  background:linear-gradient(90deg,var(--gold2),#b78b48);
+}
+.ab .btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:13px 22px;
+  border-radius:30px;
+  border:1px solid var(--gold);
+  text-decoration:none;
+  font-weight:700;
+  font-size:14px;
+  color:var(--gold2);
+  transition:.25s;
+  margin:0 10px 8px 0;
+}
+.ab .btn:hover{transform:translateY(-3px);background:rgba(216,181,116,.12)}
+.ab .btn.primary{
+  background:linear-gradient(135deg,#f3d69c,#c99c53);
+  color:#081629;
+  border-color:transparent;
+  box-shadow:0 5px 22px rgba(216,181,116,.15);
+}
+.ab .btn.primary:hover{box-shadow:0 8px 30px rgba(216,181,116,.3)}
+
+.ab .hero{
+  position:relative;
+  min-height:355px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 80% 55%,rgba(26,83,139,.25),transparent 45%),
+    linear-gradient(110deg,#061326 30%,#071a32 100%);
+  border-bottom:2px solid var(--gold);
+}
+.ab .hero-content{position:relative;z-index:2;padding:65px 0 75px}
+.ab .hero h1{
+  max-width:590px;
+  font-family:Georgia,serif;
+  font-size:clamp(39px,5vw,64px);
+  line-height:1.08;
+  letter-spacing:-1.5px;
+  margin-bottom:20px;
+}
+.ab .hero h1 span{color:var(--gold2)}
+.ab .hero p{
+  max-width:540px;
+  color:#d1dae6;
+  font-size:16px;
+  margin-bottom:26px;
+}
+.ab .globe{
+  position:absolute;
+  width:480px;
+  height:480px;
+  border:1px solid rgba(216,181,116,.6);
+  border-radius:50%;
+  right:-10px;
+  top:35px;
+  background:
+    radial-gradient(circle at 40% 35%,rgba(49,111,168,.5),transparent 25%),
+    radial-gradient(circle at 60% 60%,rgba(7,39,70,.9),rgba(4,15,30,.95) 65%);
+  box-shadow:inset 0 0 60px rgba(216,181,116,.15),0 0 80px rgba(30,95,160,.15);
+  opacity:.85;
+}
+.ab .globe:before,.ab .globe:after{
+  content:"";
+  position:absolute;
+  inset:8%;
+  border:1px solid rgba(216,181,116,.5);
+  border-radius:50%;
+}
+.ab .globe:before{transform:scaleX(.45)}
+.ab .globe:after{transform:scaleY(.45)}
+.ab .globe-lines{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 34px,rgba(216,181,116,.1) 35px 36px,transparent 37px 68px),
+    repeating-linear-gradient(90deg,transparent 0 34px,rgba(216,181,116,.08) 35px 36px,transparent 37px 68px);
+  mask-image:radial-gradient(circle,#000 55%,transparent 72%);
+}
+.ab .globe-light{
+  position:absolute;
+  top:9%;
+  right:24%;
+  width:13px;
+  height:13px;
+  background:#ffe2a0;
+  border-radius:50%;
+  box-shadow:0 0 18px 9px rgba(243,214,156,.5);
+}
+.ab .hero-network{
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(rgba(216,181,116,.4) .7px,transparent .7px);
+  background-size:28px 28px;
+  opacity:.2;
+}
+
+.ab .facts{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  position:relative;
+  z-index:3;
+  margin-top:-1px;
+  border:1px solid var(--gold);
+  border-radius:11px;
+  background:linear-gradient(110deg,#102744,#081629);
+  box-shadow:0 12px 35px rgba(0,0,0,.28);
+}
+.ab .fact{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:20px 28px;
+  min-height:75px;
+}
+.ab .fact+.fact{border-left:1px solid rgba(216,181,116,.4)}
+.ab .fact-icon{font-size:29px;color:var(--gold);min-width:34px;text-align:center}
+.ab .fact small{display:block;color:#c6d0dd;font-size:13px}
+.ab .fact strong{display:block;font-size:16px;color:#fff}
+
+.ab .intro{
+  display:grid;
+  grid-template-columns:1.05fr .8fr .95fr;
+  align-items:center;
+  gap:35px;
+  padding-top:72px;
+}
+.ab .intro-copy p{color:var(--muted);margin-bottom:13px;font-size:14px}
+.ab .quote{
+  padding:15px 30px;
+  border-left:1px solid rgba(216,181,116,.55);
+  border-right:1px solid rgba(216,181,116,.2);
+  font-family:Georgia,serif;
+  color:var(--gold2);
+  font-size:26px;
+  font-weight:700;
+  font-style:italic;
+  line-height:1.4;
+}
+.ab .quote span{display:block;font-size:55px;line-height:.8}
+
+.ab .mission{
+  display:grid;
+  gap:15px;
+}
+.ab .mission-card{
+  display:flex;
+  gap:20px;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:linear-gradient(140deg,#102744,#09182b);
+}
+.ab .mission-icon{font-size:33px;color:var(--gold);min-width:40px}
+.ab .mission-card h3{font-size:16px;margin-bottom:7px}
+.ab .mission-card p{font-size:12px;color:var(--muted);line-height:1.6}
+
+.ab .services-section,.ab .values-section,.ab .process-section,.ab .global-section{padding-top:78px}
+.ab .service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ab .service-card{
+  padding:24px 19px;
+  border:1px solid rgba(216,181,116,.4);
+  border-radius:11px;
+  background:linear-gradient(145deg,#112944,#09182c);
+  min-height:170px;
+  transition:.25s;
+}
+.ab .service-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.ab .service-icon{font-size:31px;color:var(--gold);margin-bottom:10px}
+.ab .service-card h3{font-size:15px;line-height:1.4;margin-bottom:10px}
+.ab .service-card p{font-size:12px;color:var(--muted);line-height:1.6}
+
+.ab .values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ab .value-card{
+  display:flex;
+  gap:13px;
+  padding:20px 15px;
+  border:1px solid rgba(216,181,116,.12);
+  background:linear-gradient(135deg,#0d2039,#09172a);
+  border-radius:10px;
+}
+.ab .value-icon{font-size:29px;color:var(--gold);min-width:34px}
+.ab .value-card h3{font-size:13px;margin-bottom:7px}
+.ab .value-card p{font-size:11px;color:var(--muted);line-height:1.55}
+
+.ab .steps{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:15px;
+  position:relative;
+  list-style:none;
+}
+.ab .steps:before{
+  content:"";
+  position:absolute;
+  height:1px;
+  top:15px;
+  left:8%;
+  right:8%;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.ab .step{text-align:center;position:relative}
+.ab .step-number{
+  width:32px;height:32px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  margin:0 auto 14px;
+  color:#081629;
+  font-weight:800;
+  background:linear-gradient(135deg,#f3d69c,#bd9550);
+  border:3px solid #071629;
+  box-shadow:0 0 0 1px var(--gold);
+  position:relative;
+  z-index:1;
+}
+.ab .step p{font-size:12px;font-weight:600;color:#e7edf5;line-height:1.5}
+
+.ab .global-section{
+  margin-top:75px;
+  border-top:1px solid rgba(216,181,116,.22);
+  padding-bottom:75px;
+}
+.ab .global-box{
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:35px;
+  align-items:center;
+}
+.ab .global-visual{
+  min-height:170px;
+  border-right:3px solid var(--gold);
+  background:
+    linear-gradient(0deg,rgba(4,15,30,.2),rgba(4,15,30,.2)),
+    radial-gradient(ellipse at 45% 110%,#b38b55 0%,#43566d 30%,#0a1b31 70%);
+  position:relative;
+  overflow:hidden;
+}
+.ab .global-visual:before{
+  content:"ISLAMABAD";
+  position:absolute;
+  bottom:20px;
+  left:25px;
+  color:rgba(255,255,255,.75);
+  font-size:12px;
+  letter-spacing:5px;
+}
+.ab .global-copy h2{font-family:Georgia,serif;font-size:25px;margin-bottom:10px}
+.ab .global-copy p{color:var(--muted);font-size:14px}
+
+.ab .cta{
+  text-align:center;
+  padding:65px 20px;
+  border-top:1px solid var(--gold);
+  background:
+    radial-gradient(ellipse at 50% 0,rgba(216,181,116,.13),transparent 65%),
+    linear-gradient(120deg,#071426,#0e2039);
+}
+.ab .cta h2{font-family:Georgia,serif;font-size:clamp(25px,4vw,38px);margin-bottom:12px}
+.ab .cta p{color:var(--muted);margin-bottom:23px}
+.ab .cta .section-title:after{margin-left:auto;margin-right:auto}
+
+@media(max-width:950px){
+  .ab .globe{right:-190px;opacity:.45}
+  .ab .intro{grid-template-columns:1fr 1fr}
+  .ab .intro-copy{grid-column:1/-1}
+  .ab .service-grid,.ab .values-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  .ab .wrap{width:calc(100% - 34px)}
+  .ab .hero{min-height:390px}
+  .ab .hero-content{padding:70px 0}
+  .ab .hero h1{font-size:42px}
+  .ab .globe{width:340px;height:340px;right:-210px;top:50px;opacity:.3}
+  .ab .facts{grid-template-columns:1fr;margin:0 17px}
+  .ab .fact{padding:15px 20px}
+  .ab .fact+.fact{border-left:0;border-top:1px solid var(--line)}
+  .ab .intro{grid-template-columns:1fr;padding-top:55px;gap:25px}
+  .ab .intro-copy{grid-column:auto}
+  .ab .quote{font-size:23px}
+  .ab .service-grid,.ab .values-grid{grid-template-columns:1fr}
+  .ab .steps{grid-template-columns:1fr;gap:18px}
+  .ab .steps:before{display:none}
+  .ab .step{display:flex;align-items:center;gap:17px;text-align:left}
+  .ab .step-number{margin:0}
+  .ab .global-box{grid-template-columns:1fr;gap:20px}
+  .ab .global-visual{min-height:130px;border-right:0;border-bottom:2px solid var(--gold)}
+  .ab .services-section,.ab .values-section,.ab .process-section{padding-top:58px}
+  .ab .global-section{margin-top:55px;padding-bottom:55px}
+}
+`;
+
 export default function AboutPage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#080F1C] text-white">
+    <main className="ab">
+      <style dangerouslySetInnerHTML={{ __html: css }} />
 
       {/* HERO */}
-      <section className="relative border-b border-white/10">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_15%,rgba(202,171,117,0.16),transparent_38%),linear-gradient(135deg,#080F1C,#101D30_60%,#080F1C)]" />
-
-        <div className="relative mx-auto max-w-7xl px-6 pb-24 pt-28 md:px-10 md:pb-32 md:pt-36">
-          <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#D6BD91]/30 bg-[#D6BD91]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#D6BD91]">
-            <Sparkles size={14} />
-            About Gondal Digital Agency
-          </div>
-
-          <div className="grid gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-            <div>
-              <h1 className="max-w-4xl text-5xl font-semibold leading-[1.08] tracking-tight md:text-7xl lg:text-8xl">
-                Technology with
-                <span className="block text-[#D6BD91]">purpose.</span>
-                Digital with impact.
-              </h1>
-
-              <p className="mt-9 max-w-2xl text-base leading-8 text-slate-400 md:text-lg">
-                Gondal Digital Agency is a digital solutions brand
-                focused on helping businesses explore technology,
-                build digital experiences and move towards smarter
-                ways of working.
-              </p>
-
-              <div className="mt-10 flex flex-wrap gap-4">
-                <Link
-                  href="/services"
-                  className="inline-flex items-center gap-3 rounded-full bg-[#D6BD91] px-7 py-4 text-sm font-semibold text-[#101827] transition hover:bg-[#E8D4B0]"
-                >
-                  Explore Our Services
-                  <ArrowRight size={17} />
-                </Link>
-
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-3 rounded-full border border-white/15 px-7 py-4 text-sm font-semibold text-white transition hover:border-[#D6BD91] hover:text-[#D6BD91]"
-                >
-                  Talk to Our Agency
-                  <ArrowUpRight size={17} />
-                </Link>
-              </div>
-            </div>
-
-            <div className="rounded-[2rem] border border-[#D6BD91]/20 bg-white/[0.035] p-7 backdrop-blur-sm md:p-10">
-              <div className="flex items-center justify-between">
-                <span className="text-xs uppercase tracking-[0.2em] text-slate-400">
-                  Our Perspective
-                </span>
-                <Globe2 className="text-[#D6BD91]" size={22} />
-              </div>
-
-              <h2 className="mt-12 text-3xl font-semibold leading-tight md:text-4xl">
-                Innovating Today.
-                <span className="block text-[#D6BD91]">
-                  Building Tomorrow.
-                </span>
-              </h2>
-
-              <p className="mt-6 text-sm leading-7 text-slate-400">
-                Connecting business objectives with technology,
-                creativity and forward-thinking digital solutions.
-              </p>
-
-              <div className="mt-10 border-t border-white/10 pt-6">
-                <div className="flex justify-between gap-3 text-sm">
-                  <span className="text-slate-400">Location</span>
-                  <span className="font-medium">Islamabad, Pakistan</span>
-                </div>
-                <div className="mt-4 flex justify-between gap-3 text-sm">
-                  <span className="text-slate-400">Market Focus</span>
-                  <span className="font-medium">Global Businesses</span>
-                </div>
-              </div>
-            </div>
-          </div>
+      <header className="hero">
+        <div className="hero-network" />
+        <div className="globe">
+          <div className="globe-lines" />
+          <div className="globe-light" />
         </div>
-      </section>
+        <div className="wrap hero-content">
+          <div className="eyebrow">About Gondal Digital Agency</div>
+          <h1>
+            Technology with purpose.
+            <br />
+            <span>Digital with impact.</span>
+          </h1>
+          <p>
+            Gondal Digital Agency helps businesses explore technology,
+            build digital experiences and move towards smarter ways of working.
+          </p>
+          <a className="btn primary" href="/services">
+            Explore our services →
+          </a>
+          <a className="btn" href="/contact">
+            Talk to our agency
+          </a>
+        </div>
+      </header>
 
-      {/* WHO WE ARE */}
-      <section className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32">
-        <div className="grid gap-14 lg:grid-cols-2">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D6BD91]">
-              Who We Are
-            </p>
-            <h2 className="mt-5 text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
-              A digital agency built around
-              <span className="text-[#D6BD91]"> possibilities.</span>
+      <div className="wrap">
+        {/* COMPANY FACTS */}
+        <div className="facts">
+          {facts.map((fact) => (
+            <div className="fact" key={fact.label}>
+              <span className="fact-icon">{fact.icon}</span>
+              <div>
+                <small>{fact.label}</small>
+                <strong>{fact.value}</strong>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* INTRO + MISSION */}
+        <section className="intro">
+          <div className="intro-copy">
+            <h2 className="section-title">
+              A digital agency built around possibilities
             </h2>
-          </div>
-
-          <div className="space-y-6 text-base leading-8 text-slate-400">
             <p>
-              Established in 2021, Gondal Digital Agency (GDA)
-              focuses on technology, digital experiences and
-              business-oriented solutions.
-            </p>
-            <p>
-              Businesses need more than isolated tools. They need
-              thoughtful strategies, connected systems and digital
-              experiences that support their goals.
+              Businesses need more than isolated tools. They need thoughtful
+              strategies, connected systems and digital experiences that
+              support their goals.
             </p>
             <p>
               Our approach brings together technology, development,
-              automation and digital growth. We focus on understanding
-              each requirement and exploring a practical path from
+              automation and digital growth, with a practical path from
               idea to execution.
             </p>
+            <p>
+              GDA was founded by Muhammad Sheraz Gondal, a Cloud and
+              DevOps Engineer.
+            </p>
+          </div>
 
-            <div className="border-l-2 border-[#D6BD91] pl-6 pt-2">
-              <p className="text-xl font-medium leading-8 text-white">
-                Great digital solutions start with understanding
-                the problem, not simply choosing the latest technology.
+          <blockquote className="quote">
+            <span>“</span>
+            Great digital solutions start with understanding the problem.
+          </blockquote>
+
+          <div className="mission">
+            <article className="mission-card">
+              <div className="mission-icon">♧</div>
+              <div>
+                <h3>Our mission</h3>
+                <p>
+                  To help businesses navigate digital change through
+                  thoughtful technology choices, practical implementation
+                  and purposeful digital experiences.
+                </p>
+              </div>
+            </article>
+            <article className="mission-card">
+              <div className="mission-icon">◎</div>
+              <div>
+                <h3>Our vision</h3>
+                <p>
+                  To grow GDA into a trusted international digital
+                  solutions brand, connecting businesses with useful
+                  innovation and reliable technology.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        {/* SERVICES */}
+        <section className="services-section">
+          <div className="eyebrow">Our capabilities</div>
+          <h2 className="section-title">
+            One agency, multiple possibilities
+          </h2>
+          <div className="service-grid">
+            {services.map((service) => (
+              <a className="service-card" href="/services" key={service.title}>
+                <div className="service-icon">{service.icon}</div>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* VALUES */}
+        <section className="values-section">
+          <div className="eyebrow">What guides us</div>
+          <h2 className="section-title">Principles behind our work</h2>
+          <div className="values-grid">
+            {values.map((value) => (
+              <article className="value-card" key={value.title}>
+                <div className="value-icon">{value.icon}</div>
+                <div>
+                  <h3>{value.title}</h3>
+                  <p>{value.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* PROCESS */}
+        <section className="process-section">
+          <div className="eyebrow">How we work</div>
+          <h2 className="section-title">
+            A thoughtful approach, practical execution
+          </h2>
+          <ol className="steps">
+            {steps.map((step, index) => (
+              <li className="step" key={step}>
+                <span className="step-number">{index + 1}</span>
+                <p>{step}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* GLOBAL PRESENCE */}
+        <section className="global-section">
+          <div className="global-box">
+            <div className="global-visual" aria-label="Islamabad skyline" />
+            <div className="global-copy">
+              <div className="eyebrow">Our global outlook</div>
+              <h2>Local foundation, global outlook</h2>
+              <p>
+                Based in Islamabad, we welcome conversations with startups,
+                growing companies, established businesses and entrepreneurs
+                across international markets.
               </p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      {/* MISSION AND VISION */}
-      <section className="border-y border-white/10 bg-[#0D1727]">
-        <div className="mx-auto grid max-w-7xl gap-6 px-6 py-20 md:px-10 md:py-28 lg:grid-cols-2">
-          <div className="rounded-3xl border border-white/10 bg-[#101D30] p-8 md:p-11">
-            <Target size={30} className="text-[#D6BD91]" />
-            <p className="mt-9 text-xs font-semibold uppercase tracking-[0.2em] text-[#D6BD91]">
-              Our Mission
-            </p>
-            <h2 className="mt-4 text-3xl font-semibold md:text-4xl">
-              Make technology meaningful for business.
-            </h2>
-            <p className="mt-6 leading-8 text-slate-400">
-              To help businesses navigate digital change through
-              thoughtful technology choices, practical implementation
-              and purposeful digital experiences.
-            </p>
-          </div>
-
-          <div className="rounded-3xl border border-[#D6BD91]/20 bg-[linear-gradient(145deg,rgba(214,189,145,0.12),rgba(16,29,48,0.8))] p-8 md:p-11">
-            <Compass size={30} className="text-[#D6BD91]" />
-            <p className="mt-9 text-xs font-semibold uppercase tracking-[0.2em] text-[#D6BD91]">
-              Our Vision
-            </p>
-            <h2 className="mt-4 text-3xl font-semibold md:text-4xl">
-              Build a smarter digital future.
-            </h2>
-            <p className="mt-6 leading-8 text-slate-300">
-              To grow GDA into a trusted international digital
-              solutions brand, connecting businesses with useful
-              innovation, reliable technology and forward-looking
-              digital capabilities.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* CAPABILITIES */}
-      <section className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32">
-        <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D6BD91]">
-              What We Focus On
-            </p>
-            <h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight md:text-6xl">
-              One agency.
-              <span className="text-[#D6BD91]"> Multiple possibilities.</span>
-            </h2>
-          </div>
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#D6BD91] hover:text-white"
-          >
-            View All Services <ArrowUpRight size={17} />
-          </Link>
-        </div>
-
-        <div className="grid gap-5 md:grid-cols-2">
-          {capabilities.map((item, index) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                className="group rounded-3xl border border-white/10 bg-white/[0.025] p-8 transition duration-300 hover:-translate-y-1 hover:border-[#D6BD91]/40 hover:bg-white/[0.045] md:p-10"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium text-[#D6BD91]">
-                    0{index + 1}
-                  </span>
-                  <Icon size={27} className="text-[#D6BD91]" />
-                </div>
-                <h3 className="mt-9 text-2xl font-semibold">
-                  {item.title}
-                </h3>
-                <p className="mt-4 max-w-lg text-sm leading-7 text-slate-400">
-                  {item.description}
-                </p>
-                <Link
-                  href="/services"
-                  className="mt-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#D6BD91]"
-                >
-                  Explore Capability <ArrowUpRight size={15} />
-                </Link>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* VALUES */}
-      <section className="border-y border-white/10 bg-[#0D1727]">
-        <div className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32">
-          <div className="mx-auto mb-16 max-w-3xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D6BD91]">
-              What Guides Us
-            </p>
-            <h2 className="mt-5 text-4xl font-semibold md:text-6xl">
-              Principles behind
-              <span className="text-[#D6BD91]"> our work.</span>
-            </h2>
-            <p className="mt-6 leading-8 text-slate-400">
-              Our values shape how we think about technology,
-              communicate with businesses and approach digital projects.
-            </p>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {values.map((value) => {
-              const Icon = value.icon;
-              return (
-                <div
-                  key={value.title}
-                  className="rounded-2xl border border-white/10 bg-[#101D30] p-7"
-                >
-                  <Icon size={27} className="text-[#D6BD91]" />
-                  <h3 className="mt-7 text-lg font-semibold">
-                    {value.title}
-                  </h3>
-                  <p className="mt-4 text-sm leading-7 text-slate-400">
-                    {value.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* OUR APPROACH */}
-      <section className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32">
-        <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D6BD91]">
-              How We Think
-            </p>
-            <h2 className="mt-5 text-4xl font-semibold leading-tight md:text-6xl">
-              A thoughtful approach.
-              <span className="block text-[#D6BD91]">
-                Practical execution.
-              </span>
-            </h2>
-            <p className="mt-7 leading-8 text-slate-400">
-              Every project has different requirements. A clear
-              process helps align expectations and keep attention
-              on the intended outcome.
-            </p>
-            <Link
-              href="/contact"
-              className="mt-9 inline-flex items-center gap-3 rounded-full border border-[#D6BD91]/40 px-6 py-3.5 text-sm font-semibold text-[#D6BD91] transition hover:bg-[#D6BD91] hover:text-[#101827]"
-            >
-              Discuss Your Project <ArrowRight size={17} />
-            </Link>
-          </div>
-
-          <div className="rounded-3xl border border-white/10 bg-white/[0.025] p-7 md:p-10">
-            {process.map((item, index) => (
-              <div
-                key={item}
-                className="flex gap-5 border-b border-white/10 py-6 last:border-0"
-              >
-                <span className="text-sm font-semibold text-[#D6BD91]">
-                  0{index + 1}
-                </span>
-                <div className="flex flex-1 items-center justify-between gap-4">
-                  <p className="font-medium text-slate-200">{item}</p>
-                  <CheckCircle2
-                    size={18}
-                    className="shrink-0 text-[#D6BD91]"
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* GLOBAL FOCUS */}
-      <section className="border-y border-white/10 bg-[#0D1727]">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:px-10 md:py-28 lg:grid-cols-2 lg:items-center">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D6BD91]">
-              Our Business Perspective
-            </p>
-            <h2 className="mt-5 text-4xl font-semibold leading-tight md:text-5xl">
-              Local foundation.
-              <span className="block text-[#D6BD91]">Global outlook.</span>
-            </h2>
-            <p className="mt-6 leading-8 text-slate-400">
-              Based in Islamabad, Pakistan, Gondal Digital Agency
-              welcomes conversations with businesses and founders
-              across international markets.
-            </p>
-            <p className="mt-5 leading-8 text-slate-400">
-              We focus on understanding different business
-              environments and exploring digital solutions that
-              align with each project's goals and requirements.
-            </p>
-          </div>
-
-          <div className="rounded-3xl border border-[#D6BD91]/20 bg-[#101D30] p-8 md:p-10">
-            <Globe2 size={34} className="text-[#D6BD91]" />
-            <h3 className="mt-8 text-2xl font-semibold">
-              Built for evolving business needs.
-            </h3>
-            <p className="mt-4 leading-7 text-slate-400">
-              We welcome conversations with startups, growing
-              companies, established businesses and entrepreneurs
-              looking to strengthen their digital capabilities.
-            </p>
-            <div className="mt-8 grid grid-cols-2 gap-4 border-t border-white/10 pt-7">
-              <div>
-                <p className="text-xs uppercase tracking-wider text-slate-500">
-                  Based In
-                </p>
-                <p className="mt-2 font-semibold">Pakistan</p>
-              </div>
-              <div>
-                <p className="text-xs uppercase tracking-wider text-slate-500">
-                  Reach
-                </p>
-                <p className="mt-2 font-semibold">International</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FINAL CTA */}
-      <section className="relative overflow-hidden px-6 py-24 text-center md:px-10 md:py-32">
-        <div className="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D6BD91]/[0.07] blur-[100px]" />
-        <div className="relative mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D6BD91]">
-            Let's Create What's Next
-          </p>
-          <h2 className="mt-5 text-4xl font-semibold leading-tight md:text-6xl">
-            Your vision deserves
-            <span className="text-[#D6BD91]"> a thoughtful partner.</span>
-          </h2>
-          <p className="mt-6 leading-8 text-slate-400">
-            Have an idea, a challenge or a digital project in mind?
-            Start a conversation with Gondal Digital Agency.
-          </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-3 rounded-full bg-[#D6BD91] px-8 py-4 text-sm font-semibold text-[#101827] transition hover:bg-[#E8D4B0]"
-            >
-              Start a Conversation <ArrowRight size={17} />
-            </Link>
-            <Link
-              href="/portfolio"
-              className="inline-flex items-center gap-3 rounded-full border border-white/15 px-8 py-4 text-sm font-semibold text-white transition hover:border-[#D6BD91] hover:text-[#D6BD91]"
-            >
-              Explore Our Work <ArrowUpRight size={17} />
-            </Link>
-          </div>
+      {/* CALL TO ACTION */}
+      <section className="cta">
+        <div className="wrap">
+          <div className="eyebrow">Let's build something meaningful</div>
+          <h2>Your vision deserves a thoughtful partner</h2>
+          <p>Have an idea, a challenge or a digital project in mind?</p>
+          <a className="btn primary" href="/contact">
+            Start a conversation →
+          </a>
+          <a className="btn" href="/portfolio">
+            Explore our work
+          </a>
         </div>
       </section>
     </main>
