@@ -1,380 +1,159 @@
+import type { Metadata } from "next";
 
-import Link from "next/link";
-import {
-  ArrowUpRight,
-  BookOpen,
-  BrainCircuit,
-  Cloud,
-  Code2,
-  Database,
-  Globe2,
-  Lightbulb,
-  LockKeyhole,
-  Search,
-  ShoppingBag,
-  Sparkles,
-  Workflow,
-} from "lucide-react";
+export const metadata: Metadata = { title: { absolute: "Insights | Gondal Digital Agency" } };
 
+const repo = "https://github.com/sherazgondal5212/";
+
+const articles = [
+  {
+    topic: "DevSecOps", title: "Why your pipeline should not store AWS keys", code: "aws-ecr-ci-pipeline", flow: ["GitHub Actions", "OIDC token", "Temporary AWS access"],
+    summary: "Short-lived sign-in is a safer default than saved access keys.",
+    body: [
+      "A long-lived access key saved in a CI system keeps working until someone removes it. If it leaks, an attacker can use it too.",
+      "With OpenID Connect (OIDC), GitHub Actions proves which repository and branch is running, and AWS returns temporary credentials.",
+      "Limit the IAM role’s trust policy to your repository and branch, and give the role only the permissions the pipeline needs.",
+    ],
+  },
+  {
+    topic: "Infrastructure", title: "Protecting Terraform state on a team", code: "aws-terraform-s3-remote-state-locking", flow: ["terraform apply", "Lock state", "Update S3"],
+    summary: "Shared state needs a safe home and a lock.",
+    body: [
+      "Terraform state records what has been built. Keeping it on one laptop makes teamwork risky.",
+      "An S3 backend gives the team one shared copy. Turn on versioning and encryption, and block public access.",
+      "Recent Terraform versions support S3 locking with use_lockfile, so two applies cannot write the same state at once.",
+    ],
+  },
+  {
+    topic: "Containers", title: "Stop risky images before release", code: "trivy-devsecops-pipeline", flow: ["Build image", "Scan", "Pass or block"],
+    summary: "A scan is most useful when it can block a build.",
+    body: [
+      "Container images include operating system packages and libraries, and some may have known vulnerabilities.",
+      "A tool such as Trivy can scan each image in the pipeline and fail the run on high or critical findings.",
+      "A passing scan does not prove an image is safe. Keep base images updated and record why any finding is accepted.",
+    ],
+  },
+];
+
+const approach = [
+  ["Practical knowledge", "Technology explained through real implementations and useful examples."],
+  ["Business perspective", "Technical decisions connected to goals, customers and long-term value."],
+  ["Continuous learning", "Exploring emerging tools and evolving practices."],
+];
+
+const s = "/services/";
+// [title, description, tags, link]
 const topics = [
-  {
-    number: "01",
-    category: "Cloud & DevOps",
-    title: "Building scalable cloud infrastructure",
-    description:
-      "Explore cloud architecture, AWS infrastructure, automation, deployment strategies and the foundations of scalable digital systems.",
-    icon: Cloud,
-    tags: ["AWS", "Cloud Architecture", "DevOps"],
-    href: "/services",
-  },
-  {
-    number: "02",
-    category: "Artificial Intelligence",
-    title: "The future of AI-powered business",
-    description:
-      "Understand how AI agents, intelligent workflows and automation can help businesses improve everyday operations.",
-    icon: BrainCircuit,
-    tags: ["AI Agents", "Automation", "Business AI"],
-    href: "/services",
-  },
-  {
-    number: "03",
-    category: "Web & Software",
-    title: "Creating modern digital experiences",
-    description:
-      "Discover modern web technologies, application architecture, user experience and digital product development.",
-    icon: Code2,
-    tags: ["Web Development", "Software", "UX"],
-    href: "/services",
-  },
-  {
-    number: "04",
-    category: "Cybersecurity",
-    title: "Building security into digital systems",
-    description:
-      "Explore practical security principles, access control, secure development and ways to protect digital infrastructure.",
-    icon: LockKeyhole,
-    tags: ["Security", "DevSecOps", "IAM"],
-    href: "/services",
-  },
-  {
-    number: "05",
-    category: "E-commerce",
-    title: "Building better online commerce experiences",
-    description:
-      "Learn about digital storefronts, customer journeys, e-commerce platforms and connected business operations.",
-    icon: ShoppingBag,
-    tags: ["E-commerce", "Digital Stores", "Growth"],
-    href: "/services",
-  },
-  {
-    number: "06",
-    category: "Digital Strategy",
-    title: "Turning technology into business value",
-    description:
-      "Explore digital transformation, technology planning and practical ways to align digital solutions with business goals.",
-    icon: Lightbulb,
-    tags: ["Strategy", "Innovation", "Digital Growth"],
-    href: "/services",
-  },
-  {
-    number: "07",
-    category: "Data & Analytics",
-    title: "Making better decisions with business data",
-    description:
-      "Understand data platforms, reporting, dashboards and the role of useful insights in business decision-making.",
-    icon: Database,
-    tags: ["Analytics", "Dashboards", "Data"],
-    href: "/services",
-  },
-  {
-    number: "08",
-    category: "Business Automation",
-    title: "Connecting tools and automating workflows",
-    description:
-      "Explore connected applications, workflow automation and practical ways to reduce repetitive business processes.",
-    icon: Workflow,
-    tags: ["n8n", "Integrations", "Workflows"],
-    href: "/services",
-  },
-  {
-    number: "09",
-    category: "Digital Marketing",
-    title: "Growing visibility in a digital-first world",
-    description:
-      "Discover search visibility, content strategy, website performance and the foundations of sustainable online growth.",
-    icon: Search,
-    tags: ["SEO", "Content", "Digital Marketing"],
-    href: "/services",
-  },
+  ["Cloud and DevOps", "Cloud architecture, automation and deployment.", "AWS, architecture, DevOps", s + "cloud-and-devops-engineering"],
+  ["Artificial intelligence", "AI agents and intelligent workflows for daily operations.", "AI agents, business AI", s + "ai-automation-and-ai-business-solutions"],
+  ["Web and software", "Modern applications and user experience.", "Web, software, UX", s + "software-and-web-development"],
+  ["Cybersecurity", "Access control and secure development.", "Security, DevSecOps, IAM", s + "cybersecurity-and-compliance"],
+  ["E-commerce", "Storefronts and customer journeys.", "Online stores, growth", s + "e-commerce-solutions"],
+  ["Digital strategy", "Aligning technology with business goals.", "Strategy, innovation", s + "it-consulting-and-technology-architecture"],
+  ["Data and analytics", "Reporting and insight for better decisions.", "Dashboards, data", "/services"],
+  ["Business automation", "Connected tools and less repetitive work.", "n8n, workflows", s + "ai-automation-and-ai-business-solutions"],
+  ["Digital marketing", "Search visibility and content.", "SEO, content", s + "digital-marketing"],
 ];
 
-const principles = [
-  {
-    title: "Practical Knowledge",
-    description:
-      "Technology explained through real-world concepts, implementation approaches and useful examples.",
-  },
-  {
-    title: "Business Perspective",
-    description:
-      "Connecting technical decisions with business objectives, customer needs and long-term value.",
-  },
-  {
-    title: "Continuous Learning",
-    description:
-      "Exploring emerging technologies, evolving practices and the ideas shaping digital transformation.",
-  },
-];
+const css = `
+.in{--ink:#0c2233;--mute:#4f6676;--line:#d5e0e7;--teal:#0b7285;background:#f5f8fa;color:var(--ink);line-height:1.65}
+.in *{box-sizing:border-box;margin:0;padding:0}
+.in .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.in .hero{background:radial-gradient(ellipse at 85% 0,#135e73,var(--ink) 65%);color:#fff;padding:88px 0 72px}
+.in h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.05;max-width:15ch}
+.in .hero p{max-width:58ch;margin:20px 0 28px;color:#c5d6e0}
+.in a{color:var(--teal);font-weight:600}
+.in .btn{display:inline-block;padding:12px 22px;border-radius:8px;background:#fff;color:var(--ink);text-decoration:none}
+.in section{padding-top:64px;scroll-margin-top:90px}
+.in h2{font-size:2rem;line-height:1.2;margin-bottom:8px}
+.in .mute{color:var(--mute)}
+.in article,.in .topic{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+.in article{margin-top:18px;border-left:5px solid var(--teal)}
+.in article small{color:var(--teal);font-weight:700}
+.in article h3{font-size:1.4rem;line-height:1.3;margin:4px 0}
+.in summary{cursor:pointer;font-weight:600;margin-top:12px}
+.in details p{margin-top:12px;max-width:70ch}
+.in .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:24px}
+.in .topic{display:flex;flex-direction:column;gap:10px;color:var(--ink);font-weight:400;text-decoration:none}
+.in .topic:hover{border-color:var(--teal);box-shadow:0 12px 28px rgba(12,34,51,.12)}
+.in .cta{margin-top:72px;background:var(--ink);color:#fff;text-align:center;padding:56px 20px}
+.in .cta p{color:#c5d6e0;margin:8px 0 24px}
+.in :focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+.in .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center}
+.in .hero nav a{display:block;color:#fff;text-decoration:none;padding:14px 18px;border:1px solid #3c6276;border-radius:10px;margin-top:10px;background:rgba(255,255,255,.06)}
+.in .hero nav a:hover{background:rgba(255,255,255,.14)}
+.in .hero nav small{display:block;color:#8fdbe8}
+.in article{scroll-margin-top:90px}
+.in .flow{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:14px}
+.in .flow li{background:var(--ink);color:#fff;border-radius:6px;padding:6px 12px;font-size:.85rem}
+.in .flow li+li::before{content:"→";color:#8fdbe8;margin-right:8px}
+.in .point{border-top:3px solid var(--teal);padding-top:16px}
+`;
 
 export default function InsightsPage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#080D18] text-white">
-      {/* HERO */}
-      <section className="relative border-b border-white/10">
-        <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-[#C8A96B]/10 blur-[130px]" />
-        <div className="pointer-events-none absolute -bottom-32 left-0 h-80 w-80 rounded-full bg-blue-500/10 blur-[120px]" />
-
-        <div className="relative mx-auto max-w-7xl px-6 pb-24 pt-24 md:px-10 md:pb-32 md:pt-32">
-          <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#C8A96B]/30 bg-[#C8A96B]/[0.07] px-4 py-2 text-xs font-medium uppercase tracking-[0.22em] text-[#D9BD86]">
-            <Sparkles size={14} />
-            Knowledge • Technology • Innovation
+    <div className="in">
+      <style>{css}</style>
+      <header className="hero">
+        <div className="wrap split">
+          <div>
+          <h1>Ideas that move technology forward.</h1>
+          <p>Practical notes on cloud, security and digital business, written to help you make better decisions.</p>
+          <a className="btn" href="#articles">Read the latest</a>
           </div>
-
-          <div className="max-w-4xl">
-            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.3em] text-[#C8A96B]">
-              GDA Insights
-            </p>
-
-            <h1 className="text-5xl font-semibold leading-[1.08] tracking-tight md:text-7xl">
-              Ideas that move
-              <span className="block text-[#C8A96B]">
-                technology forward.
-              </span>
-            </h1>
-
-            <p className="mt-8 max-w-2xl text-base leading-8 text-slate-400 md:text-lg">
-              Explore perspectives on cloud engineering, artificial
-              intelligence, software development and digital business.
-              Discover ideas that help organizations understand technology
-              and make smarter digital decisions.
-            </p>
-
-            <div className="mt-10 flex flex-wrap gap-4">
-              <a
-                href="#explore"
-                className="inline-flex items-center gap-3 rounded-full bg-[#C8A96B] px-7 py-4 text-sm font-semibold text-[#080D18] transition hover:bg-[#DFC58F]"
-              >
-                Explore Insights
-                <ArrowUpRight size={17} />
-              </a>
-
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-3 rounded-full border border-white/15 px-7 py-4 text-sm font-semibold text-white transition hover:border-[#C8A96B] hover:text-[#D9BD86]"
-              >
-                Discuss an Idea
-                <ArrowUpRight size={17} />
-              </Link>
-            </div>
-          </div>
-
-          <div className="mt-20 grid gap-5 border-t border-white/10 pt-8 sm:grid-cols-3">
-            <div>
-              <p className="text-3xl font-semibold text-[#C8A96B]">01</p>
-              <p className="mt-2 text-sm text-slate-400">
-                Technology-led thinking
-              </p>
-            </div>
-            <div>
-              <p className="text-3xl font-semibold text-[#C8A96B]">02</p>
-              <p className="mt-2 text-sm text-slate-400">
-                Business-focused perspectives
-              </p>
-            </div>
-            <div>
-              <p className="text-3xl font-semibold text-[#C8A96B]">03</p>
-              <p className="mt-2 text-sm text-slate-400">
-                Ideas for digital growth
-              </p>
-            </div>
-          </div>
+          <nav aria-label="Articles">
+            {articles.map((a) => (
+              <a key={a.code} href={"#" + a.code}><small>{a.topic}</small>{a.title}</a>
+            ))}
+          </nav>
         </div>
-      </section>
+      </header>
 
-      {/* INTRO */}
-      <section className="mx-auto grid max-w-7xl gap-10 px-6 py-20 md:grid-cols-[0.8fr_1.2fr] md:px-10 md:py-28">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#C8A96B]">
-            The GDA Perspective
-          </p>
-          <h2 className="mt-5 text-3xl font-semibold leading-tight md:text-5xl">
-            Technology is more than tools. It is a way forward.
-          </h2>
-        </div>
-
-        <div className="md:pt-8">
-          <p className="text-base leading-8 text-slate-400">
-            The digital landscape is constantly evolving. Businesses need
-            more than access to technology — they need clarity about what
-            to adopt, how solutions work and where meaningful opportunities
-            exist.
-          </p>
-          <p className="mt-5 text-base leading-8 text-slate-400">
-            GDA Insights is our knowledge space for exploring technology,
-            digital systems and business innovation. Our focus is on useful
-            perspectives that make complex ideas easier to understand.
-          </p>
-        </div>
-      </section>
-
-      {/* TOPICS */}
-      <section id="explore" className="border-y border-white/10 bg-[#0B1220]">
-        <div className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28">
-          <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#C8A96B]">
-                Explore Knowledge
-              </p>
-              <h2 className="mt-4 text-3xl font-semibold md:text-5xl">
-                Explore our topics.
-              </h2>
-              <p className="mt-5 max-w-xl leading-7 text-slate-400">
-                Discover the technology and business areas shaping the
-                modern digital world.
-              </p>
-            </div>
-            <p className="text-sm text-slate-500">
-              Technology perspectives across multiple disciplines
-            </p>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {topics.map((topic) => {
-              const Icon = topic.icon;
-
-              return (
-                <article
-                  key={topic.number}
-                  className="group flex flex-col rounded-2xl border border-white/10 bg-[#101A2B] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#C8A96B]/50 hover:bg-[#142036]"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#C8A96B]/20 bg-[#C8A96B]/10 text-[#D9BD86]">
-                      <Icon size={22} />
-                    </div>
-                    <span className="text-xs tracking-widest text-slate-600">
-                      {topic.number}
-                    </span>
-                  </div>
-
-                  <p className="mt-7 text-xs font-semibold uppercase tracking-[0.17em] text-[#C8A96B]">
-                    {topic.category}
-                  </p>
-
-                  <h3 className="mt-3 text-xl font-semibold leading-snug text-white">
-                    {topic.title}
-                  </h3>
-
-                  <p className="mt-4 flex-1 text-sm leading-7 text-slate-400">
-                    {topic.description}
-                  </p>
-
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {topic.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-white/10 px-3 py-1.5 text-[11px] text-slate-400"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <Link
-                    href={topic.href}
-                    className="mt-7 inline-flex items-center gap-2 border-t border-white/10 pt-5 text-sm font-semibold text-[#D9BD86] transition group-hover:text-white"
-                  >
-                    Explore Area
-                    <ArrowUpRight
-                      size={16}
-                      className="transition group-hover:translate-x-1 group-hover:-translate-y-1"
-                    />
-                  </Link>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* APPROACH */}
-      <section className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28">
-        <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#C8A96B]">
-            Our Knowledge Approach
-          </p>
-          <h2 className="mt-4 text-3xl font-semibold md:text-5xl">
-            Useful thinking. Clear direction.
-          </h2>
-          <p className="mt-5 leading-8 text-slate-400">
-            We believe technology knowledge should be understandable,
-            relevant and connected to real business challenges.
-          </p>
-        </div>
-
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {principles.map((principle, index) => (
-            <div
-              key={principle.title}
-              className="border-l border-[#C8A96B]/50 pl-7"
-            >
-              <p className="text-sm font-medium text-[#C8A96B]">
-                0{index + 1}
-              </p>
-              <h3 className="mt-5 text-xl font-semibold">
-                {principle.title}
-              </h3>
-              <p className="mt-4 text-sm leading-7 text-slate-400">
-                {principle.description}
-              </p>
-            </div>
+      <div className="wrap">
+        <section id="articles">
+          <h2>From our engineering work</h2>
+          {articles.map((a) => (
+            <article key={a.code} id={a.code}>
+              <small>{a.topic} · Short read</small>
+              <h3>{a.title}</h3>
+              <p className="mute">{a.summary}</p>
+              <ol className="flow" aria-label="Process">{a.flow.map((f) => <li key={f}>{f}</li>)}</ol>
+              <details>
+                <summary>Read article</summary>
+                {a.body.map((t) => <p key={t}>{t}</p>)}
+                <p><a href={repo + a.code} target="_blank" rel="noopener noreferrer">View the related project</a></p>
+              </details>
+            </article>
           ))}
-        </div>
-      </section>
+        </section>
 
-      {/* CTA */}
-      <section className="px-6 pb-24 md:px-10 md:pb-32">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#C8A96B]/25 bg-[#111C2D] px-7 py-16 text-center md:px-16 md:py-20">
-          <div className="pointer-events-none absolute left-1/2 top-0 h-64 w-64 -translate-x-1/2 rounded-full bg-[#C8A96B]/10 blur-[90px]" />
-
-          <div className="relative">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#C8A96B]/30 bg-[#C8A96B]/10 text-[#D9BD86]">
-              <BookOpen size={25} />
-            </div>
-
-            <p className="mt-7 text-xs font-semibold uppercase tracking-[0.25em] text-[#C8A96B]">
-              Continue the Conversation
-            </p>
-
-            <h2 className="mx-auto mt-5 max-w-3xl text-3xl font-semibold md:text-5xl">
-              Have a digital challenge worth exploring?
-            </h2>
-
-            <p className="mx-auto mt-6 max-w-2xl leading-8 text-slate-400">
-              Let's discuss your ideas, technology requirements and
-              opportunities to build better digital solutions.
-            </p>
-
-            <Link
-              href="/contact"
-              className="mt-9 inline-flex items-center gap-3 rounded-full bg-[#C8A96B] px-8 py-4 text-sm font-semibold text-[#080D18] transition hover:bg-[#DFC58F]"
-            >
-              Connect with GDA
-              <Globe2 size={17} />
-            </Link>
+        <section>
+          <h2>Explore our topics</h2>
+          <div className="grid">
+            {topics.map(([title, text, tags, href]) => (
+              <a className="topic" key={title} href={href}>
+                <h3>{title}</h3>
+                <p className="mute">{text}</p>
+                <small>{tags}</small>
+              </a>
+            ))}
           </div>
-        </div>
-      </section>
-    </main>
+        </section>
+
+        <section>
+          <h2>Our knowledge approach</h2>
+          <div className="grid">
+            {approach.map(([t, d]) => (
+              <div className="point" key={t}><h3>{t}</h3><p className="mute">{d}</p></div>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <div className="cta">
+        <h2>Have a digital challenge worth exploring?</h2>
+        <p>Share your requirements and we will discuss the options.</p>
+        <a className="btn" href="/contact">Connect with us</a>
+      </div>
+    </div>
   );
 }
